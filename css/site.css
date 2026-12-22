@@ -165,7 +165,8 @@ img.shot:not(.bare) { clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px),
 .shop li:last-child { border-bottom: 1px solid var(--hair); }
 .shop img { image-rendering: pixelated; }
 .shop .wide { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding: 34px 0 40px; gap: 14px clamp(18px, 3.4vw, 56px); }
-.shop .wide img { grid-row: span 3; width: 100%; height: auto; image-rendering: auto; }
+.shop .wide :is(img, video) { grid-row: span 3; width: 100%; height: auto; image-rendering: auto; }
+.shop video { display: block; clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px); }
 .shop .wide > div { align-self: end; }
 .shop .wide small { order: 2; align-self: start; }
 .shop .wide .quiet { order: 1; justify-self: start; margin-top: 8px; }
@@ -262,7 +263,7 @@ footer p { max-width: 90ch; }
   .shop li:not(.wide) > div { grid-column: 2 / -1; }
   .shop li:not(.wide) small { grid-column: 2; }
   .shop .wide { grid-template-columns: minmax(0, 1fr); }
-  .shop .wide img { grid-row: auto; }
+  .shop .wide :is(img, video) { grid-row: auto; }
   .sample { padding-left: 16px; }
   .sample pre { font-size: 13.5px; }
   #donate { grid-template-columns: minmax(0, 1fr); }

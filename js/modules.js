@@ -68,7 +68,7 @@ export const MODULES = {
       part('NVIDIA Reflex', 'less delay from the mouse to the screen', 'NVIDIA Reflex', 'menos retraso del ratón a la pantalla'),
       part('Real no-VSync', 'each frame to the screen without waiting', 'Sin VSync real', 'cada cuadro a la pantalla sin esperar'),
       part('Optimization', 'drops what is costly and barely seen', 'Optimización', 'quita lo caro que casi no se ve'),
-      part('Crowd FPS', 'does not draw faraway players', 'Crowd FPS', 'no dibuja a los jugadores lejanos'),
+      part('Crowd FPS', 'where there are many players, does not draw the faraway ones', 'Crowd FPS', 'donde hay muchos jugadores, no dibuja a los lejanos'),
       part('FPS in the menus', 'menus at fewer FPS: cooler PC', 'FPS en los menús', 'los menús a menos FPS: más fresco', 1),
       part('Shader cache', 'shaders kept, no hitches', 'Caché de sombreadores', 'los sombreadores guardados, sin tirones'),
       part('Entity culling', 'does not draw the players a wall hides', 'Entity culling', 'no dibuja a los jugadores que tapa una pared', 1),

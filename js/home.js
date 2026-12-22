@@ -193,7 +193,7 @@ const MODS = [
   { file: 'kohs-crystal-tweaks', page: [1350, 763], name: 'KoHs Crystal Tweaks', v: '1.2', size: 704266,
     en: 'The end crystal your way: its three layers painted over the texture or solid, how fast it spins and floats, and the sound of its explosion.',
     es: 'El cristal del End a tu gusto: sus tres capas pintadas sobre la textura o sólidas, cómo gira y flota, y el sonido de su explosión.' },
-  { file: 'kohs-death-effects', page: [1350, 763], name: 'KoHs Death Effects', v: '0.3', size: 5650,
+  { file: 'kohs-death-effects', film: 'ragdoll', page: [960, 540], name: 'KoHs Death Effects', v: '0.5', size: 3616463,
     en: 'Whoever dies leaves a loose body that flies the way they were hit, with their skin and their armour. Only you see it. Experimental.',
     es: 'Quien muere deja un cuerpo suelto que vuela según el golpe, con su skin y su armadura. Lo ves solo tú. Experimental.' },
   { file: 'kohs-inventory-tweaks', page: [1350, 763], name: 'KoHs Inventory Tweaks', v: '1.3', size: 4623,
@@ -209,15 +209,20 @@ for (const m of MODS) {
   const about = make('p');
   const size = make('small');
   const get = make('a', { className: 'quiet', href: `mods/${m.file}.kohsmod`, download: '' });
-  // The ones with a page of their own in the K menu show it; the rest, one of the game's items.
+  // The ones with a page of their own in the K menu show it, or a clip of a game; the rest, one of the game's items.
   const [width, height] = m.page ?? [80, 80];
-  const picture = make('img', { src: m.page ? `assets/img/mod-${m.file}.webp` : `assets/items/${m.icon}.png`, width, height, alt: '', loading: 'lazy' });
+  const picture = m.film
+    ? make('video', { src: `assets/img/${m.film}.mp4`, poster: `assets/img/${m.film}.jpg`, width, height, muted: true, loop: true, playsInline: true, preload: 'none', controls: still.matches })
+    : make('img', { src: m.page ? `assets/img/mod-${m.file}.webp` : `assets/items/${m.icon}.png`, width, height, alt: '', loading: 'lazy' });
+  // It plays while it is looked at.
+  if (m.film && !still.matches) new IntersectionObserver((e) => (e.at(-1).isIntersecting ? picture.play().catch(() => (picture.controls = true)) : picture.pause()), { threshold: 0.35 }).observe(picture);
   say(() => {
     about.textContent = pick(m);
     size.textContent = `${m.v} · ${weight(m.size)}`;
     get.textContent = lang === 'es' ? 'Descargar' : 'Download';
     get.setAttribute('aria-label', `${get.textContent} ${m.name}`);
-    if (m.page) picture.alt = lang === 'es' ? `La página de ${m.name} en el menú K` : `The page of ${m.name} in the K menu`;
+    if (m.film) picture.setAttribute('aria-label', lang === 'es' ? 'Un jugador cae y su cuerpo rueda por el suelo' : 'A player falls and their body rolls on the ground');
+    else if (m.page) picture.alt = lang === 'es' ? `La página de ${m.name} en el menú K` : `The page of ${m.name} in the K menu`;
   });
   shop.append(make('li', { className: m.page ? 'rise wide' : 'rise' }, picture, make('div', {}, make('h3', { textContent: m.name }), about), size, get));
 }
