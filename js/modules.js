@@ -1,5 +1,5 @@
 /**
- * The twelve modules of the client's menu and the parts each one holds, in its own order, in English and in the words the menu
+ * The thirteen modules of the client's menu and the parts each one holds, in its own order, in English and in the words the menu
  * itself uses in Spanish. `x` marks what is still experimental there (`EXPERIMENTAL` in the client's menu).
  */
 const part = (en, does, es, hace, x) => ({ en: [en, does], es: [es, hace], x: Boolean(x) });
@@ -7,7 +7,7 @@ const part = (en, does, es, hace, x) => ({ en: [en, does], es: [es, hace], x: Bo
 export const SHELVES = [
   { en: 'Game', es: 'Juego', holds: ['feel', 'placing', 'crystal', 'combat'] },
   { en: 'FPS and PC', es: 'FPS y PC', holds: ['performance', 'animations', 'system', 'debug'] },
-  { en: 'Screen', es: 'Pantalla', holds: ['hud', 'visual', 'servers', 'utilities'] },
+  { en: 'Screen', es: 'Pantalla', holds: ['hud', 'visual', 'servers', 'recorder', 'utilities'] },
 ];
 
 export const MODULES = {
@@ -149,6 +149,16 @@ export const MODULES = {
       part('Mention alert', 'a sound if someone writes your name', 'Aviso de menciones', 'un sonido si escriben tu nombre', 1),
     ],
   },
+  recorder: {
+    tone: ['#ff4f6d', '#8f1d3f', '#ffb0bd'],
+    en: ['Game recorder', 'Record a fight and walk around inside it afterwards.'], es: ['Grabador de partidas', 'Graba una pelea y luego paséate por dentro.'],
+    parts: [
+      part('Recording HUD', 'a red light and the time on your screen, while it records', 'HUD de grabación', 'una luz roja y el tiempo en tu pantalla, mientras graba', 1),
+      part('Watch a recording', 'following you, from your eyes or flying free; from ×0.1 to ×4', 'Ver una grabación', 'siguiéndote, desde tus ojos o volando libre; de ×0,1 a ×4', 1),
+      part('Totems and deaths', 'marks on the timeline: jump from one to the next', 'Tótems y muertes', 'marcas en la línea de tiempo: salta de una a otra', 1),
+      part('Only on your PC', 'what you type is never recorded', 'Solo en tu PC', 'lo que escribes no se graba nunca'),
+    ],
+  },
   utilities: {
     tone: ['#4fe3cf', '#1b7a78', '#a8f7ea'],
     en: ['Utilities', 'Small things you end up using every day.'], es: ['Utilidades', 'Cosas pequeñas que acabas usando a diario.'],
@@ -159,7 +169,6 @@ export const MODULES = {
       part('KoHs Client bridge', 'the launcher sees and changes your modules', 'Puente KoHs Client', 'el launcher ve y cambia tus módulos'),
       part('No recipe book', 'the inventory without the recipe book', 'Sin libro de recetas', 'el inventario sin el libro de recetas', 1),
       part('Chunks fix', 'puts back the chunks the server does not send', 'Chunks fix', 'repone los chunks que el servidor no manda', 1),
-      part('Game recorder', 'records your games, and you watch them later from any side', 'Grabador de partidas', 'graba tus partidas y las ves luego desde donde quieras', 1),
       part('Same settings in your accounts', 'your graphics and controls in all your accounts', 'Ajustes iguales en tus cuentas', 'tus gráficos y controles en todas tus cuentas', 1),
     ],
   },

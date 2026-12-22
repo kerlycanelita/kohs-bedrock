@@ -24,13 +24,14 @@ const ES = {
   'smart.title': 'Windows protegió su PC', 'smart.text': 'SmartScreen de Microsoft Defender impidió el inicio de una aplicación desconocida.', 'smart.more': 'Más información', 'smart.run': 'Ejecutar de todas formas', 'smart.no': 'No ejecutar',
   spanish: 'Habla español e inglés. El launcher te lo pregunta la primera vez, y el menú K, sus avisos y los mods le siguen.',
 
-  'modules.lead': 'Doce, cada uno con sus partes y sus opciones. Lo que aún se está probando lo dice.',
+  'modules.lead': 'Trece, cada uno con sus partes y sus opciones. Viene puesto para ir rápido: por eso el agua está quieta y hay menos humo. Cada cosa tiene su interruptor en el menú K. Lo que aún se está probando lo dice.',
   fair: 'Juegas tú', 'fair.1': 'Nada apunta, pulsa, se mueve ni cambia de objeto por ti.', 'fair.2': 'Un clic tuyo es un clic.',
   'fair.3': 'Un cristal desaparece cuando el servidor lo dice, no antes.', 'fair.4': 'Lo que escribes en el chat no se guarda nunca.',
   'fair.rules': 'Cada servidor tiene sus reglas, y algunos no permiten ningún cliente. Pregunta antes de usarlo donde te importe tu cuenta.',
 
   'mods.lead': 'Un archivo pequeño cada uno. Cambian lo que ves y oyes, nunca lo que haces.',
-  'mods.add': 'Añade uno', 'mods.how': 'En el launcher, abre <b>Mods</b> y pulsa <b>CARPETA DE MODS</b>. Suelta el archivo en esa carpeta: en dos segundos está en el menú K, en MODS, con su interruptor y sus opciones.',
+  'mods.add': 'Añade uno', 'mods.how': 'En el launcher, abre <b>Mods</b> y pulsa <b>CARPETA DE MODS</b>. Suelta el archivo en esa carpeta: aparece al momento en el menú K, en MODS, con su interruptor y sus opciones.',
+  'mods.new': 'Cuando un mod tuyo tiene una versión nueva, su tarjeta dice <b>ACTUALIZAR</b>. Púlsalo y ves qué cambió. Si aceptas, el mod cambia en ese momento: no sales del servidor ni del mundo.',
   own: 'Escribe el tuyo', 'own.say': 'Un archivo de texto y un manifiesto. Dos lenguajes con las mismas funciones: Rhai, o el Luau que quizá conozcas de Roblox.', 'own.api': 'La API completa',
 
   'own.live': 'Lo que dibuja, con los FPS de esta página.',
@@ -44,6 +45,7 @@ const ES = {
   q2: '¿Se actualiza solo?', 'q2.a': 'El launcher y el cliente, sí. Minecraft, no: se queda en la 1.26.60 hasta que haya cliente para una más nueva.',
   q3: '¿Qué envía?', 'q3.a': 'Al abrir el launcher, pregunta a nuestro servidor si este PC puede jugar. Envía tres marcas hechas con las piezas de tu PC, que no se pueden convertir de vuelta en ellas, un número de este arranque de Windows y cuánto lleva encendido. El servidor guarda eso, los días de tu prueba y un código de tu red, no su dirección. Sin nombre ni cuenta. Tus ajustes, registros y grabaciones se quedan en tu PC.',
   'q3.b': 'Con <b>Discord Rich Presence</b> encendido, tu perfil de Discord enseña en qué servidor juegas, y el cliente busca el icono de ese servidor en mcsrvstat.us. Se apaga en el menú K, en Utilidades.',
+  'q3.c': 'Para saber si tus mods tienen versiones nuevas, el cliente lee la lista pública del hub de mods en GitHub. Solo trae un mod cuando pulsas <b>ACTUALIZAR</b>, y con él no va nada tuyo.',
   q6: '¿Cómo sé que es el auténtico?', 'q6.a': 'Se reparte en esta página y en nuestro Discord, en ningún otro sitio. El acceso después de la prueba solo lo da Zyme, en ese mismo Discord. Nadie de KoHs te pedirá tu contraseña: en Microsoft entras en las ventanas del propio Windows.',
   'q6.b': 'Este es el SHA-256 del archivo de esta página. En PowerShell, <code>Get-FileHash KoHs-Bedrock.zip</code> te dice el del tuyo: si cambia una sola letra, bórralo.',
   q4: '¿Cómo lo quito?', 'q4.a': 'Borra su carpeta. Tu copia de Minecraft, los ajustes y las grabaciones están en <code>%LOCALAPPDATA%\\KoHs Bedrock</code>: borra también esa si no quieres dejar nada. Tus mundos no están ahí.',

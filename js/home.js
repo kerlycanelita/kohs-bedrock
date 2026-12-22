@@ -190,10 +190,13 @@ say(() => {
 // ---------------------------------------------------------------------------------------------- the mods
 
 const MODS = [
-  { file: 'kohs-crystal-tweaks', page: [1350, 703], name: 'KoHs Crystal Tweaks', v: '1.2', size: 704266,
+  { file: 'kohs-crystal-tweaks', page: [1350, 763], name: 'KoHs Crystal Tweaks', v: '1.2', size: 704266,
     en: 'The end crystal your way: its three layers painted over the texture or solid, how fast it spins and floats, and the sound of its explosion.',
     es: 'El cristal del End a tu gusto: sus tres capas pintadas sobre la textura o sólidas, cómo gira y flota, y el sonido de su explosión.' },
-  { file: 'kohs-inventory-tweaks', page: [1350, 703], name: 'KoHs Inventory Tweaks', v: '1.3', size: 4623,
+  { file: 'kohs-death-effects', page: [1350, 763], name: 'KoHs Death Effects', v: '0.3', size: 5650,
+    en: 'Whoever dies leaves a loose body that flies the way they were hit, with their skin and their armour. Only you see it. Experimental.',
+    es: 'Quien muere deja un cuerpo suelto que vuela según el golpe, con su skin y su armadura. Lo ves solo tú. Experimental.' },
+  { file: 'kohs-inventory-tweaks', page: [1350, 763], name: 'KoHs Inventory Tweaks', v: '1.3', size: 4623,
     en: 'The inventory and the containers at the size and in the colour you want. The items look as always.',
     es: 'El inventario y los contenedores al tamaño y del color que quieras. Los objetos se ven como siempre.' },
   { file: 'fps-totems', icon: 'totem_of_undying', name: 'FPS & Totems', v: '1.0', size: 1080,

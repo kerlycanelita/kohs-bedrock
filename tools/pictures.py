@@ -22,32 +22,6 @@ def save(im, name, quality=88):
     print(name, im.size, f'{(OUT / name).stat().st_size // 1024} KB')
 
 
-if sys.argv[1] == 'samples':
-    for path in sorted(pathlib.Path(sys.argv[2]).glob('*.png')):
-        name, kind = path.stem.rsplit('-', 2)[0].removesuffix('-rhai'), path.stem.rsplit('-', 2)[1]
-        im = Image.open(path).convert('RGBA')
-        if kind == 'hud':
-            if name.startswith('kohs-'):
-                continue  # what a mod draws on the HUD with nothing open says little of it
-            x0, y0, x1, y1 = im.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox()
-            save(im.crop((x0 - 4, y0 - 4, x1 + 4, y1 + 4)), f'sample-{name}.webp', 92)
-        else:
-            # The banner of the menu, without the rest of the picture.
-            im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox())
-            if name.startswith('kohs-'):
-                # Only the mod's own page, without the menu round it.
-                im = im.crop([round(v) for v in (im.width * 0.05, im.height * 0.283, im.width * 0.95, im.height * 0.925)])
-                im = im.resize((1350, round(im.height * 1350 / im.width)), Image.LANCZOS)
-                save(im, f'mod-{name}.webp')
-            else:
-                save(im.resize((1500, round(im.height * 1500 / im.width)), Image.LANCZOS), f'sample-{name}.webp')
-    sys.exit()
-
-menu, launcher = (pathlib.Path(p) for p in sys.argv[1:3])
-# The modules of the menu's front page, by their row in the client's `ROW_LIST`.
-ROWS = {35: 'feel', 49: 'placing', 48: 'crystal', 50: 'combat', 51: 'performance', 60: 'animations', 52: 'system', 56: 'debug', 53: 'hud', 54: 'visual', 59: 'servers', 55: 'utilities'}
-
-
 def cut(path, alone=False):
     a = np.asarray(Image.open(path).convert('RGBA')).astype('float32')
     solid = a[..., 3] > 120
@@ -59,6 +33,33 @@ def cut(path, alone=False):
         cols = cols[:gaps[0] + 1] if len(gaps) else cols
     rows = np.where(solid[:, cols[0]:cols[-1] + 1].any(axis=1))[0]
     return a, cols[0], cols[-1], rows[0], rows[-1]
+
+
+if sys.argv[1] == 'samples':
+    for path in sorted(pathlib.Path(sys.argv[2]).glob('*.png')):
+        name, kind = path.stem.rsplit('-', 2)[0].removesuffix('-rhai'), path.stem.rsplit('-', 2)[1]
+        im = Image.open(path).convert('RGBA')
+        if kind == 'hud':
+            if name.startswith('kohs-'):
+                continue  # what a mod draws on the HUD with nothing open says little of it
+            x0, y0, x1, y1 = im.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox()
+            save(im.crop((x0 - 4, y0 - 4, x1 + 4, y1 + 4)), f'sample-{name}.webp', 92)
+        else:
+            # The banner of the menu, without the rest of the picture (nor the servers' one, beside it).
+            _, x0, x1, y0, y1 = cut(path, alone=True)
+            im = im.crop((x0, y0, x1 + 1, y1 + 1))
+            if name.startswith('kohs-'):
+                # Only the mod's own page, without the menu round it.
+                im = im.crop([round(v) for v in (im.width * 0.016, im.height * 0.272, im.width * 0.984, im.height * 0.928)])
+                im = im.resize((1350, round(im.height * 1350 / im.width)), Image.LANCZOS)
+                save(im, f'mod-{name}.webp')
+            else:
+                save(im.resize((1500, round(im.height * 1500 / im.width)), Image.LANCZOS), f'sample-{name}.webp')
+    sys.exit()
+
+menu, launcher = (pathlib.Path(p) for p in sys.argv[1:3])
+# The modules of the menu's front page, by their row in the client's `ROW_LIST`.
+ROWS = {35: 'feel', 49: 'placing', 48: 'crystal', 50: 'combat', 51: 'performance', 60: 'animations', 52: 'system', 56: 'debug', 53: 'hud', 54: 'visual', 59: 'servers', 46: 'recorder', 55: 'utilities'}
 
 
 for path in sorted(menu.rglob('*.png')):

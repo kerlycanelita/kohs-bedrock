@@ -173,7 +173,7 @@ img.shot:not(.bare) { clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px),
 .shop p { color: var(--soft); max-width: 60ch; margin-top: 6px; }
 .shop small { white-space: nowrap; }
 .drop { margin-top: clamp(40px, 5vw, 76px); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 12px clamp(20px, 3vw, 56px); align-items: baseline; }
-.drop p { color: var(--soft); font-size: 19px; max-width: 60ch; }
+.drop p { grid-column: -2 / -1; color: var(--soft); font-size: 19px; max-width: 60ch; }
 .drop b { color: var(--ink); }
 .own { margin-top: clamp(48px, 6vw, 96px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 72px); align-items: center; }
 .own p { color: var(--soft); font-size: 19px; margin: 14px 0 22px; }

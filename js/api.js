@@ -33,7 +33,7 @@ export const SECTIONS = [
       { steps: [
         ['Open the mods folder: in the launcher, <b>Mods</b> and <b>MODS FOLDER</b>.', 'Abre la carpeta de mods: en el launcher, <b>Mods</b> y <b>CARPETA DE MODS</b>.'],
         ['Make a folder inside it, say <code>my-mod</code>, with the two files below.', 'Crea dentro una carpeta, por ejemplo <code>mi-mod</code>, con los dos archivos de abajo.'],
-        ['In the game press <b>K</b>, go to <b>MODS</b> and switch it on. From then on, each time you save the mod starts again with what you changed, within two seconds.', 'En el juego pulsa <b>K</b>, ve a <b>MODS</b> y enciéndelo. Desde ahí, cada vez que guardes, el mod empieza de nuevo con lo que cambiaste, en menos de dos segundos.'],
+        ['In the game press <b>K</b>, go to <b>MODS</b> and switch it on. From then on, each time you save the mod starts again there and then with what you changed.', 'En el juego pulsa <b>K</b>, ve a <b>MODS</b> y enciéndelo. Desde ahí, cada vez que guardes, el mod empieza de nuevo al momento con lo que cambiaste.'],
       ] },
       sample('first', {
         manifest: true, shows: 'hud',
@@ -582,7 +582,7 @@ end`,
       fns(
         f('crystal_colors(core, inner, outer)', null, 'Paints its three layers: the core, the glass inside and the glass outside. <code>"#RRGGBB"</code> covers most of the game\'s colour, <code>"#RRGGBBAA"</code> says how much, and <code>""</code> leaves that layer alone.', 'Pinta sus tres capas: el núcleo, el vidrio de dentro y el de fuera. <code>"#RRGGBB"</code> cubre casi todo el color del juego, <code>"#RRGGBBAA"</code> dice cuánto, y <code>""</code> deja esa capa como está.'),
         f('crystal_motion(spin, float_speed, float_height)', null, 'How it moves, compared with the game: 1 is the same, 0 is still, 2 is double. Up to 5, 5 and 3. In Luau the last two can be left out.', 'Cómo se mueve, comparado con el juego: 1 es igual, 0 es quieto, 2 es el doble. Hasta 5, 5 y 3. En Luau los dos últimos se pueden omitir.'),
-        f('crystal_ready()', B, 'The game is already drawing the crystal through the client. The first time a mod asks for it, the change shows after a restart: say so while this is false.', 'El juego ya dibuja el cristal a través del cliente. La primera vez que un mod lo pide, el cambio se ve tras reiniciar: dilo mientras esto sea falso.'),
+        f('crystal_ready()', B, 'The game is drawing the crystal through the client, so yours shows. It can be false with a resource pack that brings its own crystal, until the player opens the game again: say so then.', 'El juego dibuja el cristal a través del cliente, así que el tuyo se ve. Puede ser falso con un paquete de recursos que trae su propio cristal, hasta que el jugador vuelve a abrir el juego: entonces dilo.'),
         f('explosion_sound(file[, volume])', B, 'Plays a sound of yours in place of the game\'s explosions: an <code>.ogg</code> or a <code>.wav</code> of up to 2 MB, beside your script. <code>volume</code> goes from 0 to 1, and <code>""</code> gives the game\'s back. False if the file is not there.', 'Pone un sonido tuyo en lugar de las explosiones del juego: un <code>.ogg</code> o un <code>.wav</code> de hasta 2 MB, junto a tu script. <code>volume</code> va de 0 a 1, y <code>""</code> devuelve el del juego. Falso si el archivo no está.'),
         f('crystal_glow(strength[, color])', null, 'Retired. Old mods may still call it, but it draws nothing.', 'Retirada. Los mods viejos pueden seguir llamándola, pero no dibuja nada.'),
       ),
@@ -612,13 +612,29 @@ end`,
   {
     id: 'deaths', en: 'Deaths', es: 'Muertes',
     parts: [
-      p('<b>In progress.</b> The client already works out how a body falls, but it does not draw it in the world yet: today these calls change nothing you can see. They are here because they will not change their names.',
-        '<b>En camino.</b> El cliente ya calcula cómo cae un cuerpo, pero todavía no lo dibuja en el mundo: hoy estas llamadas no cambian nada que se vea. Están aquí porque no van a cambiar de nombre.'),
+      p('Whoever dies can leave a loose body: thrown by the blow that killed them, over the real blocks, with their skin and their armour. It is experimental, and only the player sees it: nothing is sent to the server.',
+        'Quien muere puede dejar un cuerpo suelto: lanzado por el golpe que lo mató, sobre los bloques de verdad, con su skin y su armadura. Es experimental y lo ve solo el jugador: al servidor no se le envía nada.'),
+      p('Say it in <code>on_tick</code>: it holds for three seconds after the last time, so the game gets its own death back when your mod stops.',
+        'Dilo en <code>on_tick</code>: dura tres segundos desde la última vez, así el juego recupera su muerte cuando tu mod se para.'),
       fns(
         f('death_effect(name)', B, '<code>"ragdoll"</code>, or <code>"none"</code> for the game\'s own death. False for an effect the client does not have.', '<code>"ragdoll"</code>, o <code>"none"</code> para la muerte del juego. Falso si el cliente no tiene ese efecto.'),
-        f('ragdoll_option(key, value)', B, 'One of the ragdoll\'s settings: <code>lifetime</code> (3 to 60 seconds), <code>fade</code>, <code>fade_seconds</code> (1 to 10), <code>impulse</code> (25 to 250), <code>armor</code>, <code>pushable</code>, <code>blood</code>, <code>blood_color</code>, <code>blood_trail</code>, <code>blood_pool</code>, <code>blood_spray</code>. False for any other.', 'Un ajuste del ragdoll: <code>lifetime</code> (de 3 a 60 segundos), <code>fade</code>, <code>fade_seconds</code> (de 1 a 10), <code>impulse</code> (de 25 a 250), <code>armor</code>, <code>pushable</code>, <code>blood</code>, <code>blood_color</code>, <code>blood_trail</code>, <code>blood_pool</code>, <code>blood_spray</code>. Falso con cualquier otro.'),
-        f('deaths_status()', S, 'A line about the deaths seen so far.', 'Una línea sobre las muertes vistas hasta ahora.'),
+        f('ragdoll_option(key, value)', B, 'One of the ragdoll\'s settings: <code>impulse</code>, how far the blow throws it (25 to 250, in percent); <code>lifetime</code>, how long it lies there (3 to 60 seconds); <code>fade</code>, whether it sinks into the ground at the end, and <code>fade_seconds</code>, how long that takes (1 to 10); <code>armor</code>, with their armour; <code>pushable</code>, whether walking into it moves it. False for any other.', 'Un ajuste del ragdoll: <code>impulse</code>, cuánto lo lanza el golpe (de 25 a 250, en porcentaje); <code>lifetime</code>, cuánto se queda (de 3 a 60 segundos); <code>fade</code>, si al final se hunde en el suelo, y <code>fade_seconds</code>, cuánto tarda (de 1 a 10); <code>armor</code>, con su armadura; <code>pushable</code>, si al chocar con él se mueve. Falso con cualquier otro.'),
+        f('deaths_status()', S, 'A line for your page: how many fell and how many lie there now, or why there is no body.', 'Una línea para tu página: cuántos cayeron y cuántos hay ahora en el suelo, o por qué no hay cuerpo.'),
       ),
+      sample('heavy', {
+        rhai: `// Bodies that fly twice as far and stay half a minute.
+fn on_tick() {
+    death_effect("ragdoll");
+    ragdoll_option("impulse", 200);
+    ragdoll_option("lifetime", 30);
+}`,
+        luau: `-- Bodies that fly twice as far and stay half a minute.
+function on_tick()
+    death_effect("ragdoll")
+    ragdoll_option("impulse", 200)
+    ragdoll_option("lifetime", 30)
+end`,
+      }),
     ],
   },
   {
@@ -658,6 +674,16 @@ end`,
     parts: [
       p('Select the files of your mod, not the folder, and compress them into a zip. Change <code>.zip</code> to <code>.kohsmod</code> and that single file is your mod: whoever drops it in their mods folder has it.', 'Selecciona los archivos de tu mod, no la carpeta, y comprímelos en un zip. Cambia <code>.zip</code> por <code>.kohsmod</code> y ese único archivo es tu mod: quien lo suelte en su carpeta de mods ya lo tiene.'),
       p('Inside may go the manifest, the script, its pictures and its sounds, all at the root: up to 4 MB in 256 files. To have it listed with the others, send it to <a href="https://github.com/kerlycanelita/kohs-bedrock-mod-hub" target="_blank" rel="noopener">the mod hub on GitHub</a>.', 'Dentro van el manifiesto, el script, sus imágenes y sus sonidos, todos en la raíz: hasta 4 MB en 256 archivos. Para que salga con los demás, envíalo al <a href="https://github.com/kerlycanelita/kohs-bedrock-mod-hub" target="_blank" rel="noopener">hub de mods en GitHub</a>.'),
+      { h: ['A newer version', 'Una versión nueva'] },
+      p('Once your mod is in the hub, the client watches over it. When there is a newer version, the card of whoever has it says <b>UPDATE</b>. Pressing it opens what changed since the version they have, and only if they accept does it change: at once, without leaving the server or the world. If yours does not start, theirs goes on as it was.',
+        'Cuando tu mod está en el hub, el cliente está pendiente de él. Si hay una versión nueva, la tarjeta de quien lo tiene dice <b>ACTUALIZAR</b>. Al pulsarlo se abre lo que cambió desde la versión que tiene, y solo si acepta cambia: al momento, sin salir del servidor ni del mundo. Si el tuyo no arranca, el suyo sigue como estaba.'),
+      { steps: [
+        ['Raise <code>version</code> in your manifest. The client sees that <code>1.10</code> comes after <code>1.9</code>.', 'Sube <code>version</code> en tu manifiesto. El cliente sabe que <code>1.10</code> va después de <code>1.9</code>.'],
+        ['Write what changed in <code>changes/your-mod/CHANGELOG.md</code>, each version under its own heading: <code>## 1.1</code>. For Spanish, <code>CHANGELOG.es.md</code>.', 'Escribe qué cambió en <code>changes/tu-mod/CHANGELOG.md</code>, cada versión bajo su título: <code>## 1.1</code>. Para el español, <code>CHANGELOG.es.md</code>.'],
+        ['Run <code>py -3 tools/build-index.py</code> and <code>py -3 tools/check.py</code>, and send it.', 'Ejecuta <code>py -3 tools/build-index.py</code> y <code>py -3 tools/check.py</code>, y envíalo.'],
+      ] },
+      p('It is Markdown: headings, lists, <b>bold</b>, <i>italics</i>, code, quotes and pictures. A picture goes beside the text and is shown with <code>![what it is](picture.gif)</code>: PNG, JPEG or GIF, moving ones too, up to 5 MB each and 2,048 pixels on a side, 16 for each mod.',
+        'Es Markdown: títulos, listas, <b>negrita</b>, <i>cursiva</i>, código, citas e imágenes. Una imagen va junto al texto y se enseña con <code>![qué es](imagen.gif)</code>: PNG, JPEG o GIF, también con movimiento, hasta 5 MB cada una y 2048 píxeles de lado, 16 por mod.'),
     ],
   },
   {
