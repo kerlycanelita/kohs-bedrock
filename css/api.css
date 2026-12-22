@@ -1,0 +1,94 @@
+/* The API page: an index that stays, and chapters to read. The geode keeps out of the way of so many words. */
+#geode { opacity: .5; }
+.book { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: 0 clamp(28px, 5vw, 90px); padding: 0 var(--pad); }
+.cover { grid-column: 1 / -1; padding: clamp(120px, 15vw, 210px) 0 clamp(34px, 5vw, 70px); display: grid; gap: 16px; }
+h1 { font: 700 clamp(64px, 13.5vw, 230px)/.84 Display, sans-serif; text-transform: uppercase; letter-spacing: -.014em; padding-bottom: .04em; background: linear-gradient(178deg, #fff 16%, var(--glow) 60%, rgb(var(--acc)) 96%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cover p { font-size: clamp(18px, 1.55vw, 23px); color: var(--soft); max-width: 48ch; text-wrap: pretty; }
+
+.index { position: sticky; top: 86px; align-self: start; max-height: calc(100svh - 100px); overflow-y: auto; scrollbar-width: thin; padding: 6px 2px 20px; display: grid; gap: 18px; justify-items: start; }
+.find { display: grid; gap: 6px; width: 100%; color: var(--dim); font-size: 15px; }
+.find input { width: 100%; min-height: 44px; padding: 0 2px; font: 400 16px Text; color: var(--ink); background: none; border: 0; border-bottom: 1px solid rgb(206 180 255 / .34); outline-offset: 4px; }
+.find input::-webkit-search-cancel-button { filter: invert(1) brightness(1.4); cursor: pointer; }
+.contents { display: grid; width: 100%; }
+.contents a { position: relative; padding: 6px 0 6px 0; color: var(--soft); text-decoration: none; line-height: 1.3; transition: color .2s, padding .35s var(--glide); }
+.contents a::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: var(--glow); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); transform: scale(0); transition: transform .3s var(--spring); }
+.contents a:hover { color: var(--ink); }
+.contents a[aria-current] { color: var(--ink); padding-left: 18px; }
+.contents a[aria-current]::before { transform: none; }
+
+.chapters { min-width: 0; }
+.chapters > section { padding-bottom: clamp(60px, 7vw, 110px); }
+.chapters h2 { font-size: clamp(42px, 5.6vw, 88px); line-height: .92; margin-bottom: 22px; }
+.chapters h3 { font-size: clamp(27px, 2.3vw, 34px); margin: 38px 0 12px; }
+.chapters p { color: var(--soft); max-width: 68ch; text-wrap: pretty; }
+.chapters p + p { margin-top: 12px; }
+.chapters b { color: var(--ink); }
+.chapters code { color: #e6d4ff; overflow-wrap: anywhere; }
+.chapters a { color: var(--glow); text-underline-offset: 3px; }
+.order { counter-reset: n; display: grid; gap: 12px; margin: 22px 0; }
+.order li { counter-increment: n; position: relative; padding-left: 34px; color: var(--soft); max-width: 72ch; text-wrap: pretty; }
+.order li::before { content: counter(n); position: absolute; left: 0; top: -1px; font: 700 27px/1.05 Display; color: var(--glow); }
+
+/* what a mod can call */
+.calls { border-top: 1px solid var(--hair); margin: 22px 0; }
+.calls.gone { display: none; }
+.call { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 4px 32px; padding: 13px 0 14px; border-bottom: 1px solid var(--hair); }
+.call dt { line-height: 1.45; }
+.call dt > code { font-size: 15.5px; color: var(--dim); }
+.call dt b { color: #9adfff; font-weight: 400; }
+.call .who { color: var(--soft); }
+.call .need { color: var(--ink); }
+.call .may { color: var(--dim); }
+.call dt small { display: block; margin-top: 2px; }
+.call dt small:empty { display: none; }
+.call dd { color: var(--soft); font-size: 16px; line-height: 1.5; }
+.sifted section > :not(h2, .calls) { display: none; }
+.sifted > section { padding-bottom: 34px; }
+.sifted h2 { font-size: 34px; margin-bottom: 0; }
+.none { font-size: 19px; }
+
+.wide { overflow-x: auto; margin: 22px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 10px 26px 10px 0; border-bottom: 1px solid var(--hair); color: var(--soft); }
+th { color: var(--ink); font-weight: 700; }
+td:first-child { color: var(--ink); }
+td code { font-size: 14.5px; }
+
+.inks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px 20px; margin: 20px 0 6px; }
+.inks li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 0 12px; align-items: center; line-height: 1.25; }
+.inks i { grid-row: span 2; width: 30px; height: 38px; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18); }
+
+/* a sample: its files, and what the client draws with them */
+.try { display: grid; gap: 16px; margin: 26px 0 8px; }
+.file { background: rgb(8 4 15 / .74); border-left: 2px solid rgb(var(--acc) / .7); padding: 8px 20px 18px; min-width: 0; margin: 0; }
+.chapters > section > .file { margin: 24px 0; }
+.file figcaption { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 40px; color: var(--dim); font-size: 15px; }
+.take { color: var(--soft); min-height: 40px; padding: 0 4px; }
+.take:hover { color: var(--ink); }
+.file pre { overflow-x: auto; font: 14.5px/1.65 var(--code); }
+.file pre code { color: var(--ink); overflow-wrap: normal; font-size: inherit; }
+.beside { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; font-size: 15px; }
+.whole { min-height: 40px; color: var(--glow); text-decoration: underline; text-underline-offset: 3px; }
+.whole:hover { color: var(--ink); }
+.drew { display: grid; gap: 10px; justify-items: start; margin: 0; }
+.drew img { max-width: 100%; height: auto; }
+section > .drew { margin-block: 22px 6px; }
+.drew.hud { padding: 22px 26px 16px; background: linear-gradient(180deg, #6f9ee0 0 58%, #54854a 58%); clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px); justify-self: start; min-width: min(100%, 420px); min-height: 170px; align-content: space-between; }
+.drew figcaption { font-size: 14px; color: var(--dim); }
+.drew.hud figcaption { color: #10220c; }
+
+@media (max-width: 1000px) {
+  .book { grid-template-columns: minmax(0, 1fr); }
+  .cover { padding-bottom: 26px; }
+  .index { position: static; max-height: none; overflow: visible; margin-bottom: 40px; width: 100%; }
+  .index .tongues { position: relative; }
+  .contents { display: flex; overflow-x: auto; gap: 22px; scrollbar-width: none; border-block: 1px solid var(--hair); position: sticky; top: 62px; }
+  .contents a { white-space: nowrap; padding-block: 12px; }
+}
+@media (max-width: 760px) {
+  .call { grid-template-columns: minmax(0, 1fr); }
+  .file { padding-inline: 14px; margin-inline: calc(var(--pad) * -.4); }
+  .file pre { font-size: 13px; }
+  th, td { padding-right: 16px; }
+  .order li { padding-left: 28px; }
+}

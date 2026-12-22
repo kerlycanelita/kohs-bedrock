@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KoHs Bedrock · A client for Minecraft Bedrock</title>
+<meta name="description" content="A client for Minecraft Bedrock on Windows: a steadier game, clicks that land where you look, a HUD you arrange and mods anyone can write. Five days free on every PC.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoHs Bedrock">
+<meta property="og:description" content="A client for Minecraft Bedrock on Windows. A steadier game, clicks that land where you look, a HUD you arrange, and mods anyone can write.">
+<meta property="og:url" content="https://kerlycanelita.github.io/kohs-bedrock/">
+<meta property="og:image" content="https://kerlycanelita.github.io/kohs-bedrock/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06030b">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="assets/brand/favicon.png">
+<link rel="preload" href="assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#install" data-t="skip">Skip to content</a>
+<canvas id="geode" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="brand" href="#home"><img src="assets/brand/favicon.png" width="40" height="40" alt=""><b>KoHs</b><span>Bedrock</span></a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="places"><span data-t="menu">Menu</span></button>
+  <nav id="places">
+    <a href="#install" data-t="install">Install</a>
+    <a href="#modules" data-t="modules">Modules</a>
+    <a href="#mods" data-t="mods">Mods</a>
+    <a href="api.html" data-t="api">API</a>
+    <a href="#donate" data-t="donate">Donate</a>
+  </nav>
+  <div class="aside">
+    <a class="plain" href="https://discord.gg/9t2VxEF7UU" target="_blank" rel="noopener">Discord</a>
+    <button type="button" class="lang" data-t="lang">Español</button>
+    <a class="solid small" href="#install" data-t="get">Download</a>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <h1 class="name" aria-label="KoHs Bedrock">
+      <span class="word" aria-hidden="true">KoHs</span>
+      <canvas class="crystal" role="img" data-t-label="crystal" aria-label="An end crystal turning over a block of bedrock. Press it and it goes off."></canvas>
+      <span class="word" aria-hidden="true">Bedrock</span>
+    </h1>
+    <div class="lead">
+      <p data-t="lead">A client for Minecraft Bedrock on Windows. A steadier game, clicks that land where you look, a HUD you arrange, and mods anyone can write.</p>
+      <p class="acts"><a class="solid" href="downloads/KoHs-Bedrock.zip" download data-t="download">Download for Windows</a><a class="quiet" href="#install" data-t="how">How to install it</a></p>
+    </div>
+    <div class="paint">
+      <label for="hue" data-t="paint">Paint the crystal</label>
+      <input id="hue" type="range" min="0" max="360" value="273">
+      <pre class="line" aria-live="off"><code></code></pre>
+      <p data-t="paint.say">That line is a whole mod: with it, the crystals in your game look like this one.</p>
+    </div>
+    <ul class="facts">
+      <li data-t="fact.days"><b>5 days</b> free on every PC</li>
+      <li>Minecraft <b>1.26.60</b></li>
+      <li>Windows <b>11</b></li>
+      <li class="phase" data-t="fact.phase">Test phase: it may fail</li>
+    </ul>
+  </section>
+
+  <section id="install">
+    <header><h2 data-t="install">Install</h2><p data-t="install.lead">One file, one button. The launcher brings everything else, always from Microsoft.</p></header>
+    <div class="walk">
+      <ol class="steps">
+        <li class="step" data-shot="open">
+          <h3 data-t="s1">Open it</h3>
+          <p data-t="s1.a">Unzip the download and open <b>KoHs Bedrock</b>. Keep its two files together in the same folder.</p>
+          <p data-t="s1.b">Windows does not know the program yet and will stop it once. Press <b>More info</b> and then <b>Run anyway</b>.</p>
+          <p class="acts"><a class="solid" href="downloads/KoHs-Bedrock.zip" download data-t="download">Download for Windows</a></p>
+        </li>
+        <li class="step" data-shot="prepare">
+          <h3 data-t="s2">Prepare everything</h3>
+          <p data-t="s2.a">Press <b>SET EVERYTHING UP</b>. It looks at your PC, adds what is missing and installs Minecraft 1.26.60, about 2 GB. Your worlds are not touched.</p>
+          <p data-t="s2.b">You need Minecraft in your Microsoft account: bought, with Game Pass, or its free trial. If Windows asks for it, the Store opens; sign in there and the launcher goes on by itself.</p>
+        </li>
+        <li class="step" data-shot="home">
+          <h3 data-t="s3">Play</h3>
+          <p data-t="s3.a">Press <b>PLAY</b>. The game opens with the client inside, and a second window, <b>KoHs Logs</b>, shows each step as it happens.</p>
+          <p data-t="s3.b">This Minecraft is a copy of its own: the Store cannot update it, and it stays on the version the client knows.</p>
+        </li>
+        <li class="step" data-shot="menu">
+          <h3 data-t="s4">Press K</h3>
+          <p data-t="s4.a">The menu drops in over the game. Every module goes on and off there, while you play.</p>
+          <p data-t="s4.b">The menu needs DirectX 12. On a PC without it the game runs the same, and a notice tells you why the menu cannot open.</p>
+        </li>
+      </ol>
+      <div class="screen" aria-hidden="true">
+        <div class="shot on" data-shot="open">
+          <div class="smart">
+            <b data-t="smart.title">Windows protected your PC</b>
+            <p data-t="smart.text">Microsoft Defender SmartScreen prevented an unrecognized app from starting.</p>
+            <span class="hit"><u data-t="smart.more">More info</u><em>1</em></span>
+            <span class="go"><span class="hit"><em>2</em><i data-t="smart.run">Run anyway</i></span><i class="no" data-t="smart.no">Don't run</i></span>
+          </div>
+        </div>
+        <img class="shot" data-shot="prepare" data-by-tongue="assets/img/launcher-prepare" src="assets/img/launcher-prepare-en.webp" width="1380" height="840" alt="" loading="lazy">
+        <img class="shot" data-shot="home" data-by-tongue="assets/img/launcher-home" src="assets/img/launcher-home-en.webp" width="1380" height="840" alt="" loading="lazy">
+        <img class="shot bare" data-shot="menu" data-by-tongue="assets/img/menu" src="assets/img/menu-en.webp" alt="" loading="lazy">
+      </div>
+    </div>
+    <p class="aside-note" data-t="spanish">It speaks English and Spanish. The launcher asks you the first time, and the K menu, its notices and the mods follow it.</p>
+  </section>
+
+  <section id="modules">
+    <header><h2 data-t="modules">Modules</h2><p data-t="modules.lead">Twelve, each with its own parts and options. What is still being tried says so.</p></header>
+    <div class="cabinet">
+      <div class="shelf" role="tablist" aria-orientation="vertical"></div>
+      <div class="banner"><img alt=""></div>
+      <div class="inside" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="fair">
+    <h2 data-t="fair">You play</h2>
+    <ul>
+      <li data-t="fair.1">Nothing aims, clicks, moves or swaps for you.</li>
+      <li data-t="fair.2">One click of yours is one click.</li>
+      <li data-t="fair.3">A crystal is gone when the server says it is gone, not before.</li>
+      <li data-t="fair.4">What you type in the chat is never kept.</li>
+    </ul>
+    <p data-t="fair.rules">Each server has its own rules, and some allow no client at all. Ask before you use it where your account matters to you.</p>
+  </section>
+
+  <section id="mods">
+    <header><h2 data-t="mods">Mods</h2><p data-t="mods.lead">One small file each. They change what you see and hear, never what you do.</p></header>
+    <ul class="shop"></ul>
+    <div class="drop">
+      <h3 data-t="mods.add">Add one</h3>
+      <p data-t="mods.how">In the launcher, open <b>Mods</b> and press <b>MODS FOLDER</b>. Drop the file in that folder: within two seconds it is in the K menu, under MODS, with its switch and its options.</p>
+    </div>
+    <div class="own">
+      <div>
+        <h3 data-t="own">Write your own</h3>
+        <p data-t="own.say">A text file and a manifest. Two languages with the same functions: Rhai, or the Luau you may know from Roblox.</p>
+        <p class="acts"><a class="solid" href="api.html" data-t="own.api">The whole API</a></p>
+      </div>
+      <div class="sample">
+        <div class="tongues" role="radiogroup" aria-label="Language of the code"><button type="button" role="radio" data-tongue="rhai">Rhai</button><button type="button" role="radio" data-tongue="luau">Luau</button></div>
+        <pre><code></code></pre>
+        <div class="result" aria-hidden="true"><b></b><small>FPS</small></div>
+        <p class="live" data-t="own.live">What it draws, with this page's own frames.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="donate">
+    <canvas class="zyme" aria-hidden="true"></canvas>
+    <div>
+      <h2 data-t="donate">Donate</h2>
+      <p data-t="donate.say">KoHs Bedrock is made by one person, Zyme. If it helps you, you can buy them a coffee.</p>
+      <p class="acts"><a class="solid" href="https://buymeacoffee.com/zymekohh" target="_blank" rel="noopener">Buy Me a Coffee</a>
+        <button type="button" class="quiet copy" data-copy="kerlycanelitaa@gmail.com"><span class="mail"><small>PayPal</small>kerlycanelitaa@gmail.com</span></button></p>
+      <p class="copied" role="status"></p>
+    </div>
+  </section>
+
+  <section id="questions">
+    <h2 data-t="ask">Questions</h2>
+    <div class="asks">
+      <details><summary data-t="q1">What happens after the five days?</summary><p data-t="q1.a">The client locks on that PC. To go on, write on Discord with the code the launcher shows you.</p></details>
+      <details><summary data-t="q2">Does it update by itself?</summary><p data-t="q2.a">The launcher and the client do. Minecraft does not: it stays on 1.26.60 until there is a client for a newer one.</p></details>
+      <details><summary data-t="q3">What does it send?</summary><p data-t="q3.a">When you open the launcher it asks our server whether this PC may play. It sends three marks made from your PC's parts, which cannot be turned back into them, a number for this start of Windows and how long it has been on. The server keeps that, the days of your trial and a code of your network, not its address. No name and no account. Your settings, logs and recordings stay on your PC.</p><p data-t="q3.b">With <b>Discord Rich Presence</b> on, your Discord profile shows the server you play on, and the client looks for that server's icon on mcsrvstat.us. You can turn it off in the K menu, under Utilities.</p></details>
+      <details><summary data-t="q6">How do I know it is the real one?</summary><p data-t="q6.a">It is handed out on this page and on our Discord, nowhere else. Only Zyme gives access after the trial, on that same Discord. Nobody from KoHs will ask for your password: you sign in to Microsoft in Windows' own windows.</p><p data-t="q6.b">This is the SHA-256 of the file on this page. In PowerShell, <code>Get-FileHash KoHs-Bedrock.zip</code> tells you that of yours: if one letter is different, delete it.</p><p class="sum"><code>f144705581bbd8bb8d1166cafd667ed1cc25e690de064b407658080b1b576700</code></p></details>
+      <details><summary data-t="q4">How do I take it out?</summary><p data-t="q4.a">Delete its folder. Your Minecraft copy, settings and recordings are in <code>%LOCALAPPDATA%\KoHs Bedrock</code>: delete that one too if you want nothing left. Your worlds are not in it.</p></details>
+      <details><summary data-t="q5">What does my PC need?</summary><p data-t="q5.a">Windows 11 of 64 bits (Windows 10 should do, but nobody has tried it yet), a graphics card with DirectX 12 for the menu, and 7 GB free while it installs. Each module that needs something your PC lacks, such as an NVIDIA card, says so in the menu.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="links"><a href="https://discord.gg/9t2VxEF7UU" target="_blank" rel="noopener">Discord</a><a href="https://modrinth.com/user/zymery_dria" target="_blank" rel="noopener">Modrinth</a><a href="https://kerlycanelita.github.io/KoHs-Mod-Suite/" target="_blank" rel="noopener" data-t="java">Mods for Java</a><a href="https://kerlycanelita.github.io/kohs-practice/" target="_blank" rel="noopener">KoHs Practice</a></p>
+  <p data-t="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. The crystal, the block and the item pictures belong to Mojang.</p>
+</footer>
+</body>
+</html>

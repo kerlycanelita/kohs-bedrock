@@ -1,0 +1,281 @@
+/** The front page: the crystal and its colour, the walk through the installation, the modules' cabinet, the mods and the rest. */
+import { crystal } from './crystal.js';
+import { onTongue, paint, tongue, tongues } from './code.js';
+import { figure } from './figure.js';
+import { geode, tint, wave } from './geode.js';
+import { dress, lang, pick, say } from './i18n.js';
+import { MODULES, SHELVES } from './modules.js';
+import { shell } from './shell.js';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const make = (tag, props = {}, ...kids) => {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+};
+
+// ---------------------------------------------------------------------------------------------- one colour at a time
+
+/** A hue, a saturation and a light (0 to 1) as #RRGGBB. */
+function hex(h, s, l) {
+  const f = (n) => {
+    const k = (n + (((h % 360) + 360) % 360) / 30) % 12;
+    return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
+  };
+  return `#${[f(0), f(8), f(4)].map((v) => v.toString(16).padStart(2, '0')).join('')}`.toUpperCase();
+}
+const crystalTone = { tone: ['#b056ff', '#5b2fb8', '#cf9bff'] };
+let moduleTone = MODULES.feel.tone;
+let where = 'home';
+
+/** The whole page takes the colour of what is being looked at: the crystal's, or the module's. */
+function dye() {
+  const [a, b, light] = where === 'modules' ? moduleTone : crystalTone.tone;
+  tint(a, b);
+  const root = document.documentElement.style;
+  root.setProperty('--acc', [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)).join(' '));
+  root.setProperty('--glow', light);
+}
+
+geode($('#geode'));
+shell((section) => {
+  where = section;
+  dye();
+});
+
+// ---------------------------------------------------------------------------------------------- the crystal
+
+const canvas = $('.crystal');
+const gem = crystal(canvas, 'assets/items/crystal-sheet.png', {
+  onBlast() {
+    const r = canvas.getBoundingClientRect();
+    wave(r.left + r.width / 2, r.top + r.height * 0.45, 1.5);
+  },
+});
+const hue = $('#hue');
+const line = $('.paint code');
+let layers = [];
+function brush(first) {
+  const h = Number(hue.value);
+  // the colours KoHs Crystal Tweaks starts with, until somebody moves the bar
+  layers = first ? ['#C74EBD', '#8932B8', '#F9FFFE'] : [hex(h, 0.72, 0.6), hex(h - 24, 0.62, 0.45), hex(h, 0.7, 0.95)];
+  if (!first) crystalTone.tone = [hex(h, 0.92, 0.66), hex(h - 24, 0.66, 0.42), hex(h, 1, 0.82)];
+  hue.style.setProperty('--at', first ? '#b056ff' : hex(h, 0.85, 0.62));
+  gem.paint(...layers);
+  write();
+  dye();
+}
+const write = () => paint(line, `crystal_colors(${layers.map((c) => `"${c}"`).join(', ')})${tongue === 'rhai' ? ';' : ''}`, tongue);
+hue.addEventListener('input', () => brush(false));
+brush(true);
+onTongue(write);
+
+// ---------------------------------------------------------------------------------------------- the walk
+
+const steps = $$('.step');
+const shots = $$('.screen .shot');
+function show(name) {
+  for (const s of steps) s.classList.toggle('now', s.dataset.shot === name);
+  for (const s of shots) s.classList.toggle('on', s.dataset.shot === name);
+}
+// On a phone each step brings its picture with it.
+for (const s of steps) {
+  const shot = shots.find((x) => x.dataset.shot === s.dataset.shot).cloneNode(true);
+  shot.classList.add('inline', 'on');
+  shot.setAttribute('aria-hidden', 'true');
+  s.append(shot);
+}
+// Whoever downloads it needs these steps next.
+for (const a of $$('a[href$=".zip"]')) a.addEventListener('click', () => setTimeout(() => $('#install').scrollIntoView(), 400));
+const nearest = () => {
+  const middle = innerHeight * 0.46;
+  let best = steps[0];
+  for (const s of steps) if (s.getBoundingClientRect().top < middle) best = s;
+  if (!best.classList.contains('now')) show(best.dataset.shot);
+};
+addEventListener('scroll', nearest, { passive: true });
+addEventListener('resize', nearest);
+nearest();
+
+// ---------------------------------------------------------------------------------------------- the cabinet
+
+const shelf = $('.shelf');
+const banner = $('.banner');
+const inside = $('.inside');
+const tabs = new Map();
+let open = 'feel';
+for (const group of SHELVES) {
+  const title = make('h3');
+  say(() => (title.textContent = pick(group)));
+  const list = make('div', { className: 'names' });
+  for (const id of group.holds) {
+    const tab = make('button', { type: 'button', id: `tab-${id}` });
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', 'inside');
+    tab.style.setProperty('--own', MODULES[id].tone[2]);
+    say(() => (tab.textContent = pick(MODULES[id])[0]));
+    tab.addEventListener('click', () => pull(id, true));
+    list.append(tab);
+    tabs.set(id, tab);
+  }
+  shelf.append(make('div', { className: 'group' }, title, list));
+}
+inside.id = 'inside';
+shelf.addEventListener('keydown', (e) => {
+  const order = [...tabs.keys()];
+  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  const next = order[(order.indexOf(open) + step + order.length) % order.length];
+  pull(next, true);
+  tabs.get(next).focus();
+});
+
+/** What a module holds, in the page's language. */
+function fill() {
+  const m = MODULES[open];
+  const [name, about] = pick(m);
+  const list = make('dl');
+  for (const p of m.parts) {
+    const [what, does] = pick(p);
+    const dt = make('dt', {}, what);
+    if (p.x) dt.append(make('em', { textContent: 'experimental' }));
+    list.append(make('div', {}, dt, make('dd', { textContent: does })));
+  }
+  inside.replaceChildren(make('h3', { textContent: name }), make('p', { textContent: about }), list);
+}
+/** Takes a module's banner down: the one there goes up as the client's own do, and the new one drops in. */
+function pull(id, moved) {
+  const first = !banner.dataset.id;
+  if (id === banner.dataset.id) return;
+  open = id;
+  banner.dataset.id = id;
+  moduleTone = MODULES[id].tone;
+  for (const [key, tab] of tabs) {
+    tab.setAttribute('aria-selected', key === id);
+    tab.tabIndex = key === id ? 0 : -1;
+  }
+  inside.setAttribute('aria-labelledby', `tab-${id}`);
+  const next = make('img', { src: `assets/img/menu-${id}-${lang}.webp`, alt: '', decoding: 'async' });
+  const old = $$('img', banner);
+  // On a phone the words are under it: it is as tall as its own picture.
+  const shape = () => banner.dataset.id === id && banner.style.setProperty('--shape', `${next.naturalWidth} / ${next.naturalHeight}`);
+  next.decode().then(shape, () => {});
+  banner.append(next);
+  if (still.matches || first) old.forEach((o) => o.remove());
+  else {
+    old.forEach((o) => o.animate([{ transform: getComputedStyle(o).transform }, { transform: 'translateY(-104%)' }], { duration: 260, easing: 'cubic-bezier(.5, 0, .9, .4)', fill: 'forwards' }).finished.then(() => o.remove(), () => o.remove()));
+    next.animate([{ transform: 'translateY(-104%)' }, { transform: 'translateY(1.6%)', offset: 0.72 }, { transform: 'none' }], { duration: 620, delay: 120, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
+    inside.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 160, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
+  }
+  fill();
+  dye();
+  if (moved) {
+    const r = tabs.get(id).getBoundingClientRect();
+    wave(r.left + r.width / 2, r.top + r.height / 2, 0.8);
+  }
+}
+pull('feel');
+say(fill);
+// The banner that hangs there, in the language chosen; and the others', once the page has nothing better to do.
+say(() => {
+  const there = $$('img', banner).at(-1);
+  const src = `assets/img/menu-${open}-${lang}.webp`;
+  if (there && there.getAttribute('src') !== src) there.src = src;
+  (window.requestIdleCallback ?? ((f) => setTimeout(f, 1500)))(() => Object.keys(MODULES).forEach((id) => (new Image().src = `assets/img/menu-${id}-${lang}.webp`)));
+});
+
+// ---------------------------------------------------------------------------------------------- the mods
+
+const MODS = [
+  { file: 'kohs-crystal-tweaks', page: [1350, 703], name: 'KoHs Crystal Tweaks', v: '1.2', size: 704266,
+    en: 'The end crystal your way: its three layers painted over the texture or solid, how fast it spins and floats, and the sound of its explosion.',
+    es: 'El cristal del End a tu gusto: sus tres capas pintadas sobre la textura o sólidas, cómo gira y flota, y el sonido de su explosión.' },
+  { file: 'kohs-inventory-tweaks', page: [1350, 703], name: 'KoHs Inventory Tweaks', v: '1.3', size: 4623,
+    en: 'The inventory and the containers at the size and in the colour you want. The items look as always.',
+    es: 'El inventario y los contenedores al tamaño y del color que quieras. Los objetos se ven como siempre.' },
+  { file: 'fps-totems', icon: 'totem_of_undying', name: 'FPS & Totems', v: '1.0', size: 1080,
+    en: 'An FPS counter and your totems in a corner. It is also the example to learn from: forty lines.',
+    es: 'Un contador de FPS y tus tótems en una esquina. También es el ejemplo para aprender: cuarenta líneas.' },
+];
+const weight = (n) => (n < 100000 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1048576).toFixed(1).replace('.', lang === 'es' ? ',' : '.')} MB`);
+const shop = $('.shop');
+for (const m of MODS) {
+  const about = make('p');
+  const size = make('small');
+  const get = make('a', { className: 'quiet', href: `mods/${m.file}.kohsmod`, download: '' });
+  // The ones with a page of their own in the K menu show it; the rest, one of the game's items.
+  const [width, height] = m.page ?? [80, 80];
+  const picture = make('img', { src: m.page ? `assets/img/mod-${m.file}.webp` : `assets/items/${m.icon}.png`, width, height, alt: '', loading: 'lazy' });
+  say(() => {
+    about.textContent = pick(m);
+    size.textContent = `${m.v} · ${weight(m.size)}`;
+    get.textContent = lang === 'es' ? 'Descargar' : 'Download';
+    get.setAttribute('aria-label', `${get.textContent} ${m.name}`);
+    if (m.page) picture.alt = lang === 'es' ? `La página de ${m.name} en el menú K` : `The page of ${m.name} in the K menu`;
+  });
+  shop.append(make('li', { className: m.page ? 'rise wide' : 'rise' }, picture, make('div', {}, make('h3', { textContent: m.name }), about), size, get));
+}
+
+const SAMPLE = {
+  rhai: `// main.rhai: your frames, in a corner.
+fn on_draw(hud) {
+    hud.rect(12, 12, 150, 40, "glass");
+    hud.frame(12, 12, 150, 40, "violet", 2);
+    hud.text(24, 17, \`\${fps().to_int()} FPS\`);
+}`,
+  luau: `-- main.luau: your frames, in a corner.
+function on_draw(hud)
+    hud:rect(12, 12, 150, 40, "glass")
+    hud:frame(12, 12, 150, 40, "violet", 2)
+    hud:text(24, 17, math.floor(fps()) .. " FPS")
+end`,
+};
+tongues($('.sample .tongues'));
+onTongue(() => paint($('.sample code'), SAMPLE[tongue], tongue));
+
+// What that mod would draw, with the frames of this very page.
+{
+  const box = $('.result');
+  const number = $('b', box);
+  let [count, since] = [0, 0];
+  let running = false;
+  const tick = (ms) => {
+    if (!running) return;
+    count++;
+    if (!since) [since, count] = [ms, 0];
+    if (ms - since > 500) {
+      number.textContent = Math.round((count * 1000) / (ms - since));
+      [since, count] = [ms, 0];
+    }
+    requestAnimationFrame(tick);
+  };
+  number.textContent = '60';
+  new IntersectionObserver((e) => {
+    const now = e[0].isIntersecting && !still.matches;
+    if (now && !running) ((running = true), (since = 0), requestAnimationFrame(tick));
+    running = now;
+  }).observe(box);
+}
+
+// ---------------------------------------------------------------------------------------------- the coffee
+
+const zyme = figure($('.zyme'), { skin: 'assets/brand/zyme-skin.png', slim: true, pose: 'idle', rim: '#b056ff', zoom: 1, follow: true, drag: true });
+new IntersectionObserver((e) => e[0].isIntersecting && zyme.play('wave', 2600), { threshold: 0.5 }).observe($('.zyme'));
+const copied = $('.copied');
+$('.copy').addEventListener('click', async (e) => {
+  const mail = e.currentTarget.dataset.copy;
+  try {
+    await navigator.clipboard.writeText(mail);
+    copied.textContent = lang === 'es' ? 'Copiado: pégalo en PayPal, en «Enviar».' : 'Copied: paste it in PayPal, under Send.';
+  } catch {
+    copied.textContent = mail;
+  }
+  zyme.play('win', 1800);
+});
+
+dress();
+document.documentElement.classList.add('ready');
+
