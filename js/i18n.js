@@ -25,7 +25,7 @@ const ES = {
   'smart.title': 'Windows protegió su PC', 'smart.text': 'SmartScreen de Microsoft Defender impidió el inicio de una aplicación desconocida.', 'smart.more': 'Más información', 'smart.run': 'Ejecutar de todas formas', 'smart.no': 'No ejecutar',
   spanish: 'Habla español e inglés. El launcher te lo pregunta la primera vez, y el menú K, sus avisos y los mods le siguen.',
 
-  'modules.lead': 'Trece, cada uno con sus partes y sus opciones. Viene puesto para ir rápido: por eso el agua está quieta y hay menos humo. Cada cosa tiene su interruptor en el menú K. Lo que aún se está probando lo dice.',
+  'modules.lead': 'Catorce, cada uno con sus partes y sus opciones. Viene puesto para ir rápido: por eso el agua está quieta y hay menos humo. Cada cosa tiene su interruptor en el menú K. Lo que aún se está probando lo dice.',
   fair: 'Juegas tú', 'fair.1': 'Nada apunta, pulsa, se mueve ni cambia de objeto por ti.', 'fair.2': 'Un clic tuyo es un clic.',
   'fair.3': 'Un cristal desaparece cuando el servidor lo dice, no antes.', 'fair.4': 'Lo que escribes en el chat no se guarda nunca.',
   'fair.rules': 'Cada servidor tiene sus reglas, y algunos no permiten ningún cliente. Pregunta antes de usarlo donde te importe tu cuenta.',
