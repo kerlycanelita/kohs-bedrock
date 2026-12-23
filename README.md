@@ -6,7 +6,7 @@ A static site: open `index.html` through any web server. Written in English, wit
 | --- | --- |
 | `index.html`, `js/home.js` | The front page: the crystal, how to install it, the modules, the mods, donations |
 | `api.html`, `js/api.js`, `js/apipage.js` | The whole mod API, in Rhai and in Luau |
-| `js/modules.js` | The thirteen modules of the K menu and their parts, in both languages |
+| `js/modules.js` | The fourteen modules of the K menu and their parts, in both languages |
 | `js/i18n.js` | The page's words in Spanish; the English ones are in the pages |
 | `samples/` | The files of the API's samples |
 | `404.html` | What an old address shows (the zip was in `downloads/` until it went to a release) |

@@ -1,12 +1,12 @@
 /**
- * The thirteen modules of the client's menu and the parts each one holds, in its own order, in English and in the words the menu
+ * The fourteen modules of the client's menu and the parts each one holds, in its own order, in English and in the words the menu
  * itself uses in Spanish. `x` marks what is still experimental there (`EXPERIMENTAL` in the client's menu).
  */
 const part = (en, does, es, hace, x) => ({ en: [en, does], es: [es, hace], x: Boolean(x) });
 
 export const SHELVES = [
   { en: 'Game', es: 'Juego', holds: ['feel', 'placing', 'crystal', 'combat'] },
-  { en: 'FPS and PC', es: 'FPS y PC', holds: ['performance', 'animations', 'system', 'debug'] },
+  { en: 'FPS and PC', es: 'FPS y PC', holds: ['performance', 'engine', 'animations', 'system', 'debug'] },
   { en: 'Screen', es: 'Pantalla', holds: ['hud', 'visual', 'servers', 'recorder', 'utilities'] },
 ];
 
@@ -76,6 +76,15 @@ export const MODULES = {
       part('Quick menus', 'menus answer sooner, with and without animations', 'Menús directos', 'los menús responden antes, con y sin animaciones', 1),
     ],
   },
+  engine: {
+    tone: ['#8fd14f', '#3f7a2a', '#cdf0a0'],
+    en: ['Game engine', 'The same picture with less work for the game.'], es: ['Motor del juego', 'La misma imagen con menos trabajo para el juego.'],
+    parts: [
+      part('Light HUD', 'the game goes over its HUD 60 times a second, not in every frame', 'HUD ligero', 'el juego repasa su HUD 60 veces por segundo, no en cada cuadro', 1),
+      part('Fast memory', 'the game does not ask Windows twice for the same memory', 'Memoria rápida', 'el juego no pide dos veces la misma memoria a Windows', 1),
+      part('Chunks that stay', 'a chunk that comes back as it was is not built again', 'Chunks que no se borran', 'un chunk que vuelve igual no se construye otra vez', 1),
+    ],
+  },
   animations: {
     tone: ['#ff5ca8', '#8e2a6b', '#ffa9d2'],
     en: ['Animations', 'What you turn off here, your graphics card does not draw.'], es: ['Animaciones', 'Lo que quitas aquí, tu gráfica no lo dibuja.'],
@@ -131,6 +140,7 @@ export const MODULES = {
       part('Fullbright', 'everything lit up, caves too', 'Fullbright', 'todo iluminado, también las cuevas'),
       part('No rain', 'no rain or snow on screen', 'Sin lluvia', 'sin lluvia ni nieve en pantalla'),
       part('Smooth Players', 'other players move smoothly', 'Smooth Players', 'los demás jugadores se mueven suaves'),
+      part('FOV Tweaks', 'a field of view past the 110 of the game: up to 130, or 155 with Unbound', 'FOV Tweaks', 'un campo de visión más allá del 110 del juego: hasta 130, o 155 con Unbound', 1),
       part('Zoom', 'brings the view closer while you hold the key', 'Zoom', 'acerca la vista mientras mantienes la tecla'),
     ],
   },

@@ -59,7 +59,7 @@ if sys.argv[1] == 'samples':
 
 menu, launcher = (pathlib.Path(p) for p in sys.argv[1:3])
 # The modules of the menu's front page, by their row in the client's `ROW_LIST`.
-ROWS = {35: 'feel', 49: 'placing', 48: 'crystal', 50: 'combat', 51: 'performance', 60: 'animations', 52: 'system', 56: 'debug', 53: 'hud', 54: 'visual', 59: 'servers', 46: 'recorder', 55: 'utilities'}
+ROWS = {35: 'feel', 49: 'placing', 48: 'crystal', 50: 'combat', 51: 'performance', 61: 'engine', 60: 'animations', 52: 'system', 56: 'debug', 53: 'hud', 54: 'visual', 59: 'servers', 46: 'recorder', 55: 'utilities'}
 
 
 for path in sorted(menu.rglob('*.png')):
