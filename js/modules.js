@@ -17,6 +17,8 @@ export const MODULES = {
     parts: [
       part('The click waits for the obsidian', 'you click too soon: it goes as your aim gets to it', 'El clic espera a la obsidiana', 'clicas antes de llegar: sale al tocarla con la mira', 1),
       part('The hit waits for the crystal', 'you hit too soon: your hit goes as it appears', 'El golpe espera al cristal', 'golpeas antes de tiempo: tu golpe sale cuando aparece', 1),
+      part('The click waits for the anchor', 'charge it, blow it up and put the next one down, with no click lost', 'El clic espera al nexo', 'cargar, explotar y poner el siguiente, sin clics en falso', 1),
+      part('The anchor lights up at once', 'you charge it and it shows charged already, as in Java', 'El nexo se enciende al momento', 'lo cargas y ya se ve cargado, como en Java', 1),
       part('The click waits for the blast', 'you click while the crystal or anchor is still blowing up: your click goes as soon as it is gone', 'El clic espera a la explosión', 'clicas y el cristal o el nexo aún explota: tu clic sale en cuanto se va', 1),
       part('Hit crystals up close', 'right up against it, your hit goes to the crystal and not the block, as in Java', 'Golpea pegado al cristal', 'pegado a él, tu golpe es para el cristal y no para el bloque, como en Java', 1),
       part('Crystals in a row', 'two in the same place: Geyser does not drop the second', 'Cristales seguidos', 'dos en el mismo sitio: Geyser no tira el segundo', 1),
