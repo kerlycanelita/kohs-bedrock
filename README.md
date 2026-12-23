@@ -8,7 +8,10 @@ A static site: open `index.html` through any web server. Written in English, wit
 | `api.html`, `js/api.js`, `js/apipage.js` | The whole mod API, in Rhai and in Luau |
 | `js/modules.js` | The thirteen modules of the K menu and their parts, in both languages |
 | `js/i18n.js` | The page's words in Spanish; the English ones are in the pages |
-| `mods/`, `samples/`, `downloads/` | What can be downloaded |
+| `samples/` | The files of the API's samples |
+| `404.html` | What an old address shows (the zip was in `downloads/` until it went to a release) |
+
+The download is a release of this repository: GitHub counts it. The mods have a website of their own, in [their repository](https://github.com/kerlycanelita/kohs-bedrock-mod-hub).
 
 ## Its pictures
 
@@ -26,5 +29,5 @@ Nothing is drawn by hand: each picture is what the client or the launcher draws.
 - `tools/check-api.mjs`: every function on the page exists in both languages, and every sample runs and draws the same in both.
 - `tools/pack-samples.mjs`: the mods made by the page's own button load in the client.
 - In the page's console, `await import('/tools/audit.js'); audit()`: nothing said, nothing cut, out of the page or on top of something else. At 360, 768, 1280 and 1920 pixels, in both languages.
-- `tools/download.py`: `downloads/KoHs-Bedrock.zip` holds the players' copy of that day, and the page its SHA-256.
+- `tools/download.py <version>`: the players' copy of that day in a zip, and its SHA-256 on the page; with `--put`, in a release. `--count` says how many times each one was downloaded.
 - The licence server that copy asks is up (`licence-server/` in the client's repo): without it nobody can play.

@@ -189,26 +189,30 @@ say(() => {
 
 // ---------------------------------------------------------------------------------------------- the mods
 
+/** The mods' own website. It is on the same address as this one, and its list says each one's version. */
+const HUB = 'https://kerlycanelita.github.io/kohs-bedrock-mod-hub/';
 const MODS = [
-  { file: 'kohs-crystal-tweaks', page: [1350, 763], name: 'KoHs Crystal Tweaks', v: '1.2', size: 704266,
+  { file: 'kohs-crystal-tweaks', page: [1350, 763], name: 'KoHs Crystal Tweaks',
     en: 'The end crystal your way: its three layers painted over the texture or solid, how fast it spins and floats, and the sound of its explosion.',
     es: 'El cristal del End a tu gusto: sus tres capas pintadas sobre la textura o sólidas, cómo gira y flota, y el sonido de su explosión.' },
-  { file: 'kohs-death-effects', film: 'ragdoll', page: [960, 540], name: 'KoHs Death Effects', v: '0.5', size: 3616463,
+  { file: 'kohs-death-effects', film: 'ragdoll', page: [960, 540], name: 'KoHs Death Effects',
     en: 'Whoever dies leaves a loose body that flies the way they were hit, with their skin and their armour. Only you see it. Experimental.',
     es: 'Quien muere deja un cuerpo suelto que vuela según el golpe, con su skin y su armadura. Lo ves solo tú. Experimental.' },
-  { file: 'kohs-inventory-tweaks', page: [1350, 763], name: 'KoHs Inventory Tweaks', v: '1.3', size: 4623,
+  { file: 'kohs-inventory-tweaks', page: [1350, 763], name: 'KoHs Inventory Tweaks',
     en: 'The inventory and the containers at the size and in the colour you want. The items look as always.',
     es: 'El inventario y los contenedores al tamaño y del color que quieras. Los objetos se ven como siempre.' },
-  { file: 'fps-totems', icon: 'totem_of_undying', name: 'FPS & Totems', v: '1.0', size: 1080,
+  { file: 'fps-totems', icon: 'totem_of_undying', name: 'FPS & Totems',
     en: 'An FPS counter and your totems in a corner. It is also the example to learn from: forty lines.',
     es: 'Un contador de FPS y tus tótems en una esquina. También es el ejemplo para aprender: cuarenta líneas.' },
 ];
 const weight = (n) => (n < 100000 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1048576).toFixed(1).replace('.', lang === 'es' ? ',' : '.')} MB`);
 const shop = $('.shop');
+/** Of each mod, what the list says today; nothing while it has not come, or when it cannot. */
+const listed = new Map();
 for (const m of MODS) {
   const about = make('p');
   const size = make('small');
-  const get = make('a', { className: 'quiet', href: `mods/${m.file}.kohsmod`, download: '' });
+  const get = make('a', { className: 'quiet', href: `${HUB}m/${m.file}/` });
   // The ones with a page of their own in the K menu show it, or a clip of a game; the rest, one of the game's items.
   const [width, height] = m.page ?? [80, 80];
   const picture = m.film
@@ -218,14 +222,20 @@ for (const m of MODS) {
   if (m.film && !still.matches) new IntersectionObserver((e) => (e.at(-1).isIntersecting ? picture.play().catch(() => (picture.controls = true)) : picture.pause()), { threshold: 0.35 }).observe(picture);
   say(() => {
     about.textContent = pick(m);
-    size.textContent = `${m.v} · ${weight(m.size)}`;
-    get.textContent = lang === 'es' ? 'Descargar' : 'Download';
-    get.setAttribute('aria-label', `${get.textContent} ${m.name}`);
+    const now = listed.get(m.file);
+    size.textContent = now ? `${now.version} · ${weight(now.size)}` : '';
+    get.textContent = lang === 'es' ? 'Ver y descargar' : 'See and download';
+    get.setAttribute('aria-label', `${get.textContent}: ${m.name}`);
     if (m.film) picture.setAttribute('aria-label', lang === 'es' ? 'Un jugador cae y su cuerpo rueda por el suelo' : 'A player falls and their body rolls on the ground');
     else if (m.page) picture.alt = lang === 'es' ? `La página de ${m.name} en el menú K` : `The page of ${m.name} in the K menu`;
   });
   shop.append(make('li', { className: m.page ? 'rise wide' : 'rise' }, picture, make('div', {}, make('h3', { textContent: m.name }), about), size, get));
 }
+
+fetch(`${HUB}index.json`)
+  .then((r) => (r.ok ? r.json() : { mods: [] }))
+  .then(({ mods }) => (mods.forEach((m) => listed.set(m.source.replace('mods/', ''), m)), dress()))
+  .catch(() => {});
 
 const SAMPLE = {
   rhai: `// main.rhai: your frames, in a corner.

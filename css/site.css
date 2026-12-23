@@ -59,6 +59,7 @@ code { font-family: var(--code); font-size: .9em; }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 27px/1 Display, sans-serif; text-decoration: none; white-space: nowrap; }
 .brand img { image-rendering: pixelated; }
 .brand span { color: var(--glow); }
+.brand em { font: 400 14px/1 Text; color: var(--soft); align-self: flex-end; padding-bottom: 5px; margin-left: -2px; }
 .bar nav { display: flex; gap: 4px; margin-right: auto; }
 .bar nav a { position: relative; padding: 11px 13px; text-decoration: none; color: var(--soft); white-space: nowrap; transition: color .2s; }
 .bar nav a::after { content: ""; position: absolute; left: 13px; right: 13px; bottom: 5px; height: 2px; background: var(--glow); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--glide); }
@@ -173,6 +174,7 @@ img.shot:not(.bare) { clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px),
 .shop h3 { font-size: clamp(30px, 3.1vw, 46px); }
 .shop p { color: var(--soft); max-width: 60ch; margin-top: 6px; }
 .shop small { white-space: nowrap; }
+.all { margin-top: 28px; }
 .drop { margin-top: clamp(40px, 5vw, 76px); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 12px clamp(20px, 3vw, 56px); align-items: baseline; }
 .drop p { grid-column: -2 / -1; color: var(--soft); font-size: 19px; max-width: 60ch; }
 .drop b { color: var(--ink); }
@@ -195,6 +197,7 @@ pre .c { color: #8d82a6; } pre .s { color: #f3b6d9; } pre .n { color: #ffd08a; }
 #donate { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 72px); align-items: center; }
 .zyme { width: 100%; height: clamp(320px, 38vw, 540px); }
 #donate p { font-size: clamp(18px, 1.5vw, 21px); color: var(--soft); max-width: 44ch; margin: 18px 0 26px; }
+#donate p + p:not(.acts, .copied) { margin-top: -12px; }
 #donate p.acts { margin: 0; max-width: none; }
 .copy { min-height: 58px; }
 .mail { display: grid; line-height: 1.25; }
@@ -218,6 +221,10 @@ footer { margin-top: clamp(90px, 12vw, 170px); padding: 28px var(--pad) 40px; bo
 .links a { color: var(--soft); text-decoration: none; padding: 6px 0; }
 .links a:hover { color: var(--ink); }
 footer p { max-width: 90ch; }
+
+/* ------------------------------------------------------------------ an address with nothing in it */
+.lost { min-height: 74svh; display: grid; align-content: center; justify-items: start; gap: 22px; padding: 120px var(--pad) 40px; }
+.lost p { font-size: 21px; color: var(--soft); max-width: 46ch; }
 
 /* ------------------------------------------------------------------ smaller windows */
 @media (max-width: 1240px) {
@@ -275,6 +282,7 @@ footer p { max-width: 90ch; }
   .bar { gap: 0 14px; }
   .brand { font-size: 23px; gap: 7px; }
   .brand img { width: 34px; height: 34px; }
+  .brand em { display: none; }
 }
 @media (max-width: 345px) {
   .brand span { display: none; }

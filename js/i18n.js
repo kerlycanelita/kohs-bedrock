@@ -6,6 +6,7 @@ const ES = {
   title: 'KoHs Bedrock · Un cliente para Minecraft Bedrock',
   'title.api': 'API de mods · KoHs Bedrock',
   skip: 'Saltar al contenido', menu: 'Menú', install: 'Instalar', modules: 'Módulos', mods: 'Mods', api: 'API', donate: 'Donar', lang: 'English', get: 'Descargar',
+  'title.lost': 'No está aquí · KoHs Bedrock', lost: 'No está aquí', 'lost.say': 'Esa página o ese archivo ya no está en esta dirección. ¿Buscabas la descarga? Es esta.', front: 'La portada',
   crystal: 'Un cristal del End que gira sobre un bloque de piedra base. Púlsalo y explota.',
   lead: 'Un cliente para Minecraft Bedrock en Windows. Un juego más estable, clics que caen donde miras, un HUD a tu gusto y mods que cualquiera puede escribir.',
   download: 'Descargar para Windows', how: 'Cómo se instala',
@@ -30,6 +31,7 @@ const ES = {
   'fair.rules': 'Cada servidor tiene sus reglas, y algunos no permiten ningún cliente. Pregunta antes de usarlo donde te importe tu cuenta.',
 
   'mods.lead': 'Un archivo pequeño cada uno. Cambian lo que ves y oyes, nunca lo que haces.',
+  'mods.all': 'Todos los mods',
   'mods.add': 'Añade uno', 'mods.how': 'En el launcher, abre <b>Mods</b> y pulsa <b>CARPETA DE MODS</b>. Suelta el archivo en esa carpeta: aparece al momento en el menú K, en MODS, con su interruptor y sus opciones.',
   'mods.new': 'Cuando un mod tuyo tiene una versión nueva, su tarjeta dice <b>ACTUALIZAR</b>. Púlsalo y ves qué cambió. Si aceptas, el mod cambia en ese momento: no sales del servidor ni del mundo.',
   own: 'Escribe el tuyo', 'own.say': 'Un archivo de texto y un manifiesto. Dos lenguajes con las mismas funciones: Rhai, o el Luau que quizá conozcas de Roblox.', 'own.api': 'La API completa',
@@ -37,9 +39,10 @@ const ES = {
   'own.live': 'Lo que dibuja, con los FPS de esta página.',
 
   'api.title': 'API de mods', 'api.lead': 'Todo lo que un mod puede llamar, en dos lenguajes que hacen lo mismo. Elige el tuyo y la página entera lo sigue.',
-  'api.tongue': 'Lenguaje del código', 'api.find': 'Busca una función', 'api.contents': 'Contenido', hub: 'Hub de mods',
+  'api.tongue': 'Lenguaje del código', 'api.find': 'Busca una función', 'api.contents': 'Contenido', hub: 'Todos los mods',
 
   'donate.say': 'KoHs Bedrock lo hace una sola persona, Zyme. Si te sirve, puedes invitarle a un café.',
+  'donate.beta': 'Esta web y la de los mods son una beta: funcionan en un alojamiento gratuito. Lo que donen los jugadores pagará una infraestructura mucho mejor.',
   ask: 'Preguntas',
   q1: '¿Qué pasa después de los cinco días?', 'q1.a': 'El cliente se bloquea en ese PC. Para seguir, escribe en el Discord con el código que te enseña el launcher.',
   q2: '¿Se actualiza solo?', 'q2.a': 'El launcher y el cliente, sí. Minecraft, no: se queda en la 1.26.60 hasta que haya cliente para una más nueva.',
