@@ -4,7 +4,8 @@
     py -3 tools/pictures.py samples <folder with what the samples draw>
 
 The menu's come from the client's test `shots_of_the_windows` with `KOHS_SHOTS_ALPHA=1`, `KOHS_SHOTS_LANG=en` (and es) and its `tools/shots.py`; the
-launcher's from `"KoHs Bedrock.exe" --shot <folder>/en --lang en`, and the same with es. The textures' tab, `packs-*.png`, comes from that same test with
+launcher's from `"KoHs Bedrock.exe" --shot <folder>/en --lang en`, and the same with es. That launcher is the owner's kind (`cargo build --profile quick -p kohs-launcher`, with no
+KOHS_SERVER, on a PC with Minecraft 1.26.60 set up): the home page of the players' one says that it is checking their access. The textures' tab, `packs-*.png`, comes from that same test with
 `KOHS_SHOTS_ONLY=packs` and `KOHS_SHOTS_PACKS=<folder of packs>`: use packs made for it, never someone's. Nothing is drawn by hand: what the site shows is what the program draws.
 The samples' and the mods' pages come from the same test with `KOHS_SHOTS_MODS=<folder of mods>` (the samples are the ones
 `tools/check-api.mjs` writes). Needs numpy and Pillow.
