@@ -4,11 +4,13 @@
     py -3 tools/pictures.py samples <folder with what the samples draw>
 
 The menu's come from the client's test `shots_of_the_windows` with `KOHS_SHOTS_ALPHA=1`, `KOHS_SHOTS_LANG=en` (and es) and its `tools/shots.py`; the
-launcher's from `"KoHs Bedrock.exe" --shot <folder>/en --lang en`, and the same with es. Nothing is drawn by hand: what the site shows is what the program draws.
+launcher's from `"KoHs Bedrock.exe" --shot <folder>/en --lang en`, and the same with es. The textures' tab, `packs-*.png`, comes from that same test with
+`KOHS_SHOTS_ONLY=packs` and `KOHS_SHOTS_PACKS=<folder of packs>`: use packs made for it, never someone's. Nothing is drawn by hand: what the site shows is what the program draws.
 The samples' and the mods' pages come from the same test with `KOHS_SHOTS_MODS=<folder of mods>` (the samples are the ones
 `tools/check-api.mjs` writes). Needs numpy and Pillow.
 """
 import pathlib
+import re
 import sys
 
 import numpy as np
@@ -65,6 +67,7 @@ ROWS = {35: 'feel', 49: 'placing', 48: 'crystal', 50: 'combat', 51: 'performance
 for path in sorted(menu.rglob('*.png')):
     row = path.stem.split('-')[1]
     tongue = path.relative_to(menu).parts[0]
+    packs = re.fullmatch(r'packs-\d+x\d+', path.stem)
     if path.stem.startswith('tree-') and int(row) in ROWS:
         a, x0, x1, y0, y1 = cut(path, alone=True)
         side = 74
@@ -75,13 +78,13 @@ for path in sorted(menu.rglob('*.png')):
         ramp[-side:] = np.linspace(1, 0, side) ** 1.6
         a[..., 3] *= ramp
         name = f'menu-{ROWS[int(row)]}-{tongue}.webp'
-    elif path.stem.startswith('front-'):
-        # The modules alone, as large as the page can show them: the rod goes on to the servers' banner, 28 pixels away.
+    elif packs or path.stem.startswith('front-'):
+        # The modules alone (or the textures' tab), as large as the page can show them: the rod goes on to the servers' banner, 28 pixels away.
         a, x0, x1, y0, y1 = cut(path, alone=True)
         solid = np.where((a[y0:y0 + 30, :, 3] > 90).any(axis=0))[0]
         a = a[max(0, y0 - 6):y1 + 8, max(0, solid[0] - 6):x1 + 24]
         a[:, -22:, 3] *= np.linspace(1, 0, 22)
-        name = f'menu-{tongue}.webp'
+        name = f'menu-packs-{tongue}.webp' if packs else f'menu-{tongue}.webp'
     else:
         continue
     im = Image.fromarray(a.round().clip(0, 255).astype('uint8'), 'RGBA')
