@@ -1,10 +1,17 @@
 """The file the site hands out: the players' copy in a zip, put in a release of this repository on GitHub (which counts how many
 times it is downloaded), and its SHA-256 written on the page.
 
-    py -3 tools/download.py <version> [folder of the players' copy]      the zip, and its SHA-256 on the page
-    py -3 tools/download.py <version> --put                              that zip, in a release of that name: from then on it is
-                                                                         what the page's button brings
-    py -3 tools/download.py --count                                      how many times each one was downloaded
+    py -3 tools/download.py --count                                         how many times each one was downloaded, and whether the
+                                                                            page's button still brings the file the page tells of
+    py -3 tools/download.py --change <version> [folder of the players' copy]      another zip, and its SHA-256 on the page
+    py -3 tools/download.py --change <version> --put                              that zip, in a release of that name: from then on it
+                                                                                  is what the page's button brings
+
+**It stays the same from one version to the next** (the owner, 2026-12-24). Windows stops a program it does not know, and it knows one
+by how many people have downloaded that very file: hundreds, Microsoft says, over some weeks (learn.microsoft.com/windows/apps/
+package-and-deploy/smartscreen-reputation). With a file for each version none would ever get there. The launcher inside brings the newest
+one as it opens, so nobody is left behind. Another file starts from nothing: `--change` is for the day whoever opens this one cannot get
+to the newest, or for a signature of an authority's.
 
 The folder is the one the client's `tools/players-copy.py` fills («para repartir (nueva)», beside the owner's own copy). The zip
 holds one folder, so that nobody opens the launcher from inside it without its DLL. Put it and push the page one after the
@@ -56,16 +63,22 @@ def count():
             total += asset['download_count']
             print(f"{release['tag_name']:<10} {asset['download_count']:>6}  since {release['published_at'][:10]}")
     print(f"{'all':<10} {total:>6}")
+    # GitHub's own SHA-256 of it: nobody has to download it to know.
+    last = json.loads(gh('api', f'repos/{REPO}/releases/latest'))
+    sha = next((a['digest'].removeprefix('sha256:') for a in last['assets'] if a['name'] == OUT.name), '')
+    if not sha or sha not in (SITE / 'index.html').read_text(encoding='utf-8'):
+        sys.exit(f"WRONG: the button brings {last['tag_name']} ({sha[:12]}), and the page tells of another file")
+    print(f"the button brings {last['tag_name']} ({sha[:12]}), the file the page tells of")
 
 
 if __name__ == '__main__':
     args = sys.argv[1:]
     if args == ['--count']:
         count()
-    elif len(args) in (1, 2) and re.fullmatch(r'\d+\.\d+\.\d+', args[0]):
-        if args[1:] == ['--put']:
-            put(args[0])
+    elif len(args) in (2, 3) and args[0] == '--change' and re.fullmatch(r'\d+\.\d+\.\d+', args[1]):
+        if args[2:] == ['--put']:
+            put(args[1])
         else:
-            make(pathlib.Path(args[1]) if args[1:] else pathlib.Path.home() / 'Desktop' / 'KoHs Bedrock' / 'para repartir (nueva)')
+            make(pathlib.Path(args[2]) if args[2:] else pathlib.Path.home() / 'Desktop' / 'KoHs Bedrock' / 'para repartir (nueva)')
     else:
         sys.exit(__doc__)

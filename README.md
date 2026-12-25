@@ -29,5 +29,5 @@ Nothing is drawn by hand: each picture is what the client or the launcher draws.
 - `tools/check-api.mjs`: every function on the page exists in both languages, and every sample runs and draws the same in both.
 - `tools/pack-samples.mjs`: the mods made by the page's own button load in the client.
 - In the page's console, `await import('/tools/audit.js'); audit()`: nothing said, nothing cut, out of the page or on top of something else. At 360, 768, 1280 and 1920 pixels, in both languages.
-- `tools/download.py <version>`: the players' copy of that day in a zip, and its SHA-256 on the page; with `--put`, in a release. `--count` says how many times each one was downloaded.
+- The download stays the same from one version to the next: Windows learns to trust a file by how many people have downloaded that very one, and the launcher inside brings the newest version when it opens. `tools/download.py --count` says how many times it was downloaded and whether the button still brings the file whose SHA-256 is on the page; the same tool says when and how to change it.
 - The licence server that copy asks is up (`licence-server/` in the client's repo): without it nobody can play.

@@ -99,6 +99,24 @@ addEventListener('scroll', nearest, { passive: true });
 addEventListener('resize', nearest);
 nearest();
 
+// A link to a question opens it, from a step or from a chat (`#stopped`), and puts it under the bar. What is above it grows as the pictures
+// come: it is held there for three seconds, unless the reader moves the page.
+let hold;
+const free = () => hold?.disconnect();
+const asked = () => {
+  const question = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (!question || !question.matches('details')) return;
+  question.open = true;
+  free();
+  hold = new ResizeObserver(() => question.scrollIntoView({ behavior: 'instant' }));
+  hold.observe($('main'));
+  setTimeout(free, 3000);
+};
+for (const hand of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(hand, free, { passive: true });
+addEventListener('hashchange', asked);
+document.addEventListener('click', (e) => e.target.closest?.('a[href^="#"]') && setTimeout(asked));
+asked();
+
 // ---------------------------------------------------------------------------------------------- the cabinet
 
 const shelf = $('.shelf');
