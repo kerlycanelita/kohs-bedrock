@@ -1,12 +1,36 @@
 /**
- * The thirteen modules of the client's menu and the parts each one holds, in its own order, in English and in the words the menu
- * itself uses in Spanish. `x` marks what is still experimental there (`EXPERIMENTAL` in the client's menu). Written by `tools/modules.py`.
+ * The fourteen modules of the client's menu and the parts each one holds, in its own order, in English and in the words the menu
+ * itself uses in Spanish. `x` marks what is still experimental there (`EXPERIMENTAL` in the client's menu), and `film` the clip that shows a part before and
+ * after. Written by `tools/modules.py`.
  */
-const part = (en, does, es, hace, x) => ({ en: [en, does], es: [es, hace], x: Boolean(x) });
+const part = (en, does, es, hace, x, film) => ({ en: [en, does], es: [es, hace], x: Boolean(x), film });
+
+/** What there is to see in each clip (`assets/lessons/<name>.mp4`): the game without it above, and with it below. */
+export const FILMS = {
+  bobbing: { en: 'Your view stops rocking as you walk, and a hit does not shake it.', es: 'La vista deja de mecerse al andar, y un golpe ya no la sacude.' },
+  cave: { en: 'The same cave: with it you see the ores, and who is waiting.', es: 'La misma cueva: con él ves los minerales y a quien te espera.' },
+  fov: { en: 'More of what is at your sides fits, and all of it looks smaller.', es: 'Cabe más de lo que tienes a los lados, y todo se ve más pequeño.' },
+  zoom: { en: 'Hold the key and what is far comes close.', es: 'Mantienes la tecla y lo lejano se acerca.' },
+  overlay: { en: 'The block you look at, marked with your border and your color.', es: 'El bloque que miras, marcado con tu borde y tu color.' },
+  rain: { en: 'It goes on raining for the server: only your screen is clear.', es: 'Para el servidor sigue lloviendo: solo tu pantalla queda limpia.' },
+  fire: { en: 'On fire, the flames stop covering who is in front of you.', es: 'Ardiendo, las llamas dejan de tapar a quien tienes delante.' },
+  particles: { en: 'The smoke of a blast covers your rival. Without it, they are in sight.', es: 'El humo de la explosión tapa a tu rival. Sin él, lo ves.' },
+  still: { en: 'Water, lava, portals and fire stop moving: fewer pictures to change.', es: 'Agua, lava, portal y fuego se quedan quietos: menos que cambiar.' },
+  far: { en: 'The game stops at 72 blocks. Beyond, there they are.', es: 'El juego se queda en 72 bloques. Más allá, ahí están.' },
+  names: { en: 'You choose how far names are read, and how large.', es: 'Tú eliges hasta dónde se leen los nombres y su tamaño.' },
+  shadows: { en: 'The round shadow under each one is a drawing less.', es: 'La sombra redonda de cada uno es un dibujo menos.' },
+  swap: { en: 'Item in hand at once. The hand does not go down and up: the item is there already.', es: 'Ítem en la mano al instante. La mano no baja y sube: el objeto ya está.' },
+  sprint: { en: 'As you start to run, the view no longer stretches.', es: 'Al echar a correr, la vista ya no se estira.' },
+  held: { en: 'With the button held, a block every 200 ms: the bridge goes on sooner.', es: 'Con el clic mantenido, un bloque cada 200 ms: el puente avanza antes.' },
+  crystals: { en: 'The second one in the same place is no longer thrown away.', es: 'El segundo en el mismo sitio ya no se pierde.' },
+  anchors: { en: 'Two clicks on the same anchor: both count.', es: 'Dos clics al mismo nexo: cuentan los dos.' },
+  blast: { en: 'The same blast without the smoke: you see what is behind.', es: 'La misma explosión sin el humo: ves lo que hay detrás.' },
+  menus: { en: 'Each screen comes at once, without sliding in.', es: 'Cada pantalla sale al momento, sin deslizarse.' },
+};
 
 export const SHELVES = [
-  { en: 'Game', es: 'Juego', holds: ['crystal', 'placing', 'feel', 'combat'] },
-  { en: 'Screen', es: 'Pantalla', holds: ['hud', 'visual', 'servers', 'recorder'] },
+  { en: 'Game', es: 'Juego', holds: ['crystal', 'placing', 'feel', 'combat', 'recorder'] },
+  { en: 'Screen', es: 'Pantalla', holds: ['hud', 'visual', 'tiers', 'distance', 'servers'] },
   { en: 'FPS and PC', es: 'FPS y PC', holds: ['performance', 'engine', 'system', 'utilities', 'debug'] },
 ];
 
@@ -17,20 +41,20 @@ export const MODULES = {
     parts: [
       part('The click waits for the obsidian', 'you click too soon: it goes as your aim gets to it', 'El clic espera a la obsidiana', 'clicas antes de llegar: sale al tocarla con la mira', 1),
       part('The hit waits for the crystal', 'you hit too soon: your hit goes as it appears', 'El golpe espera al cristal', 'golpeas antes de tiempo: tu golpe sale cuando aparece', 1),
-      part('The click waits for the anchor', 'charge it, blow it up and put the next one down, with no click lost', 'El clic espera al nexo', 'cargar, explotar y poner el siguiente, sin clics en falso', 1),
       part('The anchor lights up at once', 'you charge it and it shows charged already, as in Java', 'El nexo se enciende al momento', 'lo cargas y ya se ve cargado, como en Java', 1),
       part('The click waits for the blast', 'you click while the crystal or anchor is still blowing up: your click goes as soon as it is gone', 'El clic espera a la explosión', 'clicas y el cristal o el nexo aún explota: tu clic sale en cuanto se va', 1),
       part('Hit crystals up close', 'right up against it, your hit goes to the crystal and not the block, as in Java', 'Golpea pegado al cristal', 'pegado a él, tu golpe es para el cristal y no para el bloque, como en Java', 1),
-      part('Crystals in a row', 'two in the same place: Geyser does not drop the second', 'Cristales seguidos', 'dos en el mismo sitio: Geyser no tira el segundo', 1),
-      part('Charge and blow up in a row', 'two clicks on the same anchor: Geyser does not drop the second', 'Cargar y explotar seguido', 'dos clics al mismo nexo: Geyser no tira el segundo', 1),
-      part('Light explosions', 'explosions with no smoke or sparks: more FPS', 'Explosiones ligeras', 'explosiones sin humo ni chispas: más FPS', 1),
+      part('Crystals in a row', 'two in the same place: Geyser does not drop the second', 'Cristales seguidos', 'dos en el mismo sitio: Geyser no tira el segundo', 1, 'crystals'),
+      part('Charge and blow up in a row', 'two clicks on the same anchor: Geyser does not drop the second', 'Cargar y explotar seguido', 'dos clics al mismo nexo: Geyser no tira el segundo', 1, 'anchors'),
+      part('Light explosions', 'explosions with no smoke or sparks: more FPS', 'Explosiones ligeras', 'explosiones sin humo ni chispas: más FPS', 1, 'blast'),
+      part('The click waits for the anchor', 'charge it, blow it up and put the next one down, with no click lost', 'El clic espera al nexo', 'cargar, explotar y poner el siguiente, sin clics en falso', 1),
     ],
   },
   placing: {
     tone: ['#ffa83d', '#a8501c', '#ffd08a'],
     en: ['Placing', 'Your click leaves as you press and lands where you look.'], es: ['Colocación', 'Tu clic sale al pulsar y cae donde miras.'],
     parts: [
-      part('Placing like Java', 'holding the click, one every 200 ms, no flicker', 'Colocación como Java', 'mantener el clic, uno cada 200 ms, sin parpadeos'),
+      part('Placing like Java', 'holding the click, one every 200 ms, no flicker', 'Colocación como Java', 'mantener el clic, uno cada 200 ms, sin parpadeos', 0, 'held'),
       part('Java XP', 'XP, pearls and potions on every click', 'XP Java', 'XP, perlas y pociones en cada clic'),
       part('Exact aim', 'you click the block you see, however fast you turn', 'Mira exacta', 'clicas el bloque que ves, aunque gires rápido', 1),
       part('The slot goes first', 'you change slot and click: the server already knows', 'La casilla va primero', 'cambias de casilla y clicas: el servidor ya lo sabe', 1),
@@ -42,10 +66,10 @@ export const MODULES = {
     parts: [
       part('Raw Input Buffer', 'no press is lost between frames', 'Raw Input Buffer', 'ninguna pulsación se pierde entre cuadros'),
       part('Centered mouse', 'the pointer in the middle when a screen opens', 'Ratón centrado', 'el puntero al centro al abrir pantallas'),
-      part('Fast inventory', 'the inventory opens instantly', 'Inventario rápido', 'el inventario se abre al instante', 1),
+      part('Fast inventory', 'the inventory opens instantly', 'Inventario rápido', 'el inventario se abre al instante', 1, 'swap'),
       part('No recipe book', 'the inventory without the recipe book', 'Sin libro de recetas', 'el inventario sin el libro de recetas', 1),
       part('Totem to the offhand', 'one key moves the totem to the offhand', 'Tótem a la otra mano', 'una tecla pasa el tótem a la otra mano', 1),
-      part('Sprint Tweaks', 'you always sprint and the view does not stretch', 'Sprint Tweaks', 'siempre corres y la vista no se estira', 1),
+      part('Sprint Tweaks', 'you always sprint and the view does not stretch', 'Sprint Tweaks', 'siempre corres y la vista no se estira', 1, 'sprint'),
       part('No Windows key', 'the Windows key does not take you out of the game', 'Sin tecla Windows', 'la tecla Windows no te saca del juego'),
     ],
   },
@@ -62,6 +86,16 @@ export const MODULES = {
       part('Kit count', 'crystals, obsidian, pearls… you carry', 'Recuento del kit', 'cristales, obsidiana, perlas… que llevas', 1),
       part('Explosion on screen', 'from the hit on the crystal to its explosion, in ms', 'Explosión en pantalla', 'del golpe al cristal a su explosión, en ms', 1),
       part('Session stats', "today's kills, deaths and totems", 'Estadísticas de la sesión', 'bajas, muertes y tótems de hoy', 1),
+    ],
+  },
+  recorder: {
+    tone: ['#ff4f6d', '#8f1d3f', '#ffb0bd'],
+    en: ['Game recorder', 'Record a fight and walk around inside it afterwards.'], es: ['Grabador de partidas', 'Graba una pelea y luego paséate por dentro.'],
+    parts: [
+      part('Recording HUD', 'a red light and the time on your screen, while it records', 'HUD de grabación', 'una luz roja y el tiempo en tu pantalla, mientras graba', 1),
+      part('Watch a recording', 'following you, from your eyes or flying free; from ×0.1 to ×4', 'Ver una grabación', 'siguiéndote, desde tus ojos o volando libre; de ×0,1 a ×4', 1),
+      part('Totems and deaths', 'marks on the timeline: jump from one to the next', 'Tótems y muertes', 'marcas en la línea de tiempo: salta de una a otra', 1),
+      part('Only on your PC', 'what you type is never recorded', 'Solo en tu PC', 'lo que escribes no se graba nunca'),
     ],
   },
   hud: {
@@ -83,14 +117,32 @@ export const MODULES = {
     tone: ['#ff8a4c', '#a13b2a', '#ffc09a'],
     en: ['Visual', 'See better.'], es: ['Visual', 'Ver mejor.'],
     parts: [
-      part('Fullbright', 'everything lit up, caves too', 'Fullbright', 'todo iluminado, también las cuevas'),
-      part('FOV Tweaks', 'a field of view past the 110 of the game: up to 130, or 155 with Unbound', 'FOV Tweaks', 'un campo de visión más allá del 110 del juego: hasta 130, o 155 con Unbound', 1),
-      part('Zoom', 'brings the view closer while you hold the key', 'Zoom', 'acerca la vista mientras mantienes la tecla'),
-      part('No rain', 'no rain or snow on screen', 'Sin lluvia', 'sin lluvia ni nieve en pantalla'),
-      part('Fire Tweaks', 'lower flames, or none', 'Fire Tweaks', 'llamas más bajas o ninguna'),
-      part('No particles', 'removes the particles you choose', 'Sin partículas', 'quita las partículas que elijas'),
+      part('Fullbright', 'everything lit up, caves too', 'Fullbright', 'todo iluminado, también las cuevas', 0, 'cave'),
+      part('FOV Tweaks', 'a field of view past the 110 of the game: up to 130, or 155 with Unbound', 'FOV Tweaks', 'un campo de visión más allá del 110 del juego: hasta 130, o 155 con Unbound', 1, 'fov'),
+      part('Zoom', 'brings the view closer while you hold the key', 'Zoom', 'acerca la vista mientras mantienes la tecla', 0, 'zoom'),
+      part('Block Overlay', 'the block you look at, with your border and your color', 'Block Overlay', 'el bloque que miras, con tu borde y tu color', 1, 'overlay'),
+      part('No rain', 'no rain or snow on screen', 'Sin lluvia', 'sin lluvia ni nieve en pantalla', 0, 'rain'),
+      part('Fire Tweaks', 'lower flames, or none', 'Fire Tweaks', 'llamas más bajas o ninguna', 0, 'fire'),
+      part('No particles', 'removes the particles you choose', 'Sin partículas', 'quita las partículas que elijas', 0, 'particles'),
       part('Smooth Players', 'other players move smoothly', 'Smooth Players', 'los demás jugadores se mueven suaves'),
-      part('No bobbing or shaking', 'the view does not bob as you walk or shake as you are hurt', 'Sin balanceo ni temblor', 'la vista no se balancea al andar ni al recibir daño', 1),
+      part('No bobbing or shaking', 'the view does not bob as you walk or shake as you are hurt', 'Sin balanceo ni temblor', 'la vista no se balancea al andar ni al recibir daño', 1, 'bobbing'),
+    ],
+  },
+  tiers: {
+    tone: ['#ffcf3f', '#8a5a12', '#ffe9a3'],
+    en: ['KoHs Tiers', '$234 to the goal. I know I will make it.', 'Very soon: a competitive system.'], es: ['KoHs Tiers', '234 $ para el objetivo. Sé que lo lograré.', 'Muy pronto: sistema competitivo.'],
+    parts: [],
+  },
+  distance: {
+    tone: ['#9fe0ff', '#2f6f92', '#d3f1ff'],
+    en: ['Distance', 'What is far away, as far as you want to see it.'], es: ['Distancia', 'Lo que está lejos, hasta donde quieras verlo.'],
+    parts: [
+      part('See far', 'players, creatures and chests past 72 blocks', 'Ver lejos', 'jugadores, criaturas y cofres más allá de 72 bloques', 1, 'far'),
+      part('Far plants', 'grass, cobwebs and bars up to the edge', 'Plantas a lo lejos', 'hierba, telarañas y barrotes hasta el borde', 1),
+      part('No flicker far away', 'far frames, snow and carpets that do not flicker', 'Sin parpadeo a lo lejos', 'marcos, nieve y alfombras lejanos, sin parpadear', 1),
+      part('Names', 'how far they are read, their size, and through walls', 'Nombres', 'hasta dónde se leen, su tamaño y tras las paredes', 1, 'names'),
+      part('Fog', 'how much fog there is in each world, water and lava', 'Niebla', 'cuánta niebla hay en cada mundo, el agua y la lava', 1),
+      part('Shadows', 'the round ones under players and creatures: fewer or none', 'Sombras', 'las redondas bajo jugadores y criaturas: menos o ninguna', 1, 'shadows'),
     ],
   },
   servers: {
@@ -98,23 +150,14 @@ export const MODULES = {
     en: ['Servers', 'Getting in, staying in and knowing why you were thrown out.'], es: ['Servidores', 'Entrar, quedarte y saber por qué te sacaron.'],
     parts: [
       part('Player list', "the server's list with one key", 'Lista de jugadores', 'la lista del servidor con una tecla', 1),
+      part('Show server', 'the IP and the icon of the server you are on', 'Mostrar servidor', 'la IP y el icono del servidor en el que estás', 1),
       part('Disconnect reason', 'explains why a server took you out', 'Motivo de desconexión', 'explica por qué te sacó un servidor', 1),
       part('Join again', 'a button to go back to the last server', 'Volver a entrar', 'un botón para volver al último servidor', 1),
       part('Respawn button', 'if you die and the game does not show it, it brings it out', 'Botón de reaparecer', 'si mueres y el juego no lo enseña, lo saca', 1),
       part('Servers in the K menu', 'your list on the right: join another server without going to the menu', 'Servidores en el menú K', 'tu lista a la derecha: entras a otro servidor sin salir al menú', 1),
       part('Icons and tooltips as in Java', "each server's icon, message and players", 'Iconos y globos como en Java', 'el icono, el mensaje y los jugadores de cada servidor', 1),
+      part('Skins without a hitch', 'whoever joins the server does not stop your game', 'Skins sin tirón', 'quien entra al servidor no frena tu juego', 1),
       part('Direct join', 'without the 2 to 6 s web check before joining', 'Entrar directo', 'sin la prueba web de 2 a 6 s de antes de entrar', 1),
-      part('Files in memory', 'shorter pauses as you go in and out of a server', 'Archivos en memoria', 'menos parones al entrar y salir de un servidor', 1),
-    ],
-  },
-  recorder: {
-    tone: ['#ff4f6d', '#8f1d3f', '#ffb0bd'],
-    en: ['Game recorder', 'Record a fight and walk around inside it afterwards.'], es: ['Grabador de partidas', 'Graba una pelea y luego paséate por dentro.'],
-    parts: [
-      part('Recording HUD', 'a red light and the time on your screen, while it records', 'HUD de grabación', 'una luz roja y el tiempo en tu pantalla, mientras graba', 1),
-      part('Watch a recording', 'following you, from your eyes or flying free; from ×0.1 to ×4', 'Ver una grabación', 'siguiéndote, desde tus ojos o volando libre; de ×0,1 a ×4', 1),
-      part('Totems and deaths', 'marks on the timeline: jump from one to the next', 'Tótems y muertes', 'marcas en la línea de tiempo: salta de una a otra', 1),
-      part('Only on your PC', 'what you type is never recorded', 'Solo en tu PC', 'lo que escribes no se graba nunca'),
     ],
   },
   performance: {
@@ -122,11 +165,12 @@ export const MODULES = {
     en: ['Performance', 'More frames, and all of them alike.'], es: ['Rendimiento', 'Más cuadros por segundo, y todos parejos.'],
     parts: [
       part('NVIDIA Reflex', 'less delay from the mouse to the screen', 'NVIDIA Reflex', 'menos retraso del ratón a la pantalla'),
+      part('Steady FPS', 'keeps the FPS you ask for, lowering only what it takes', 'FPS estables', 'mantiene los FPS que pides bajando solo lo justo', 1),
       part('Real no-VSync', 'each frame to the screen without waiting', 'Sin VSync real', 'cada cuadro a la pantalla sin esperar'),
       part('Optimization', 'drops what is costly and barely seen', 'Optimización', 'quita lo caro que casi no se ve'),
       part('Full servers', 'more FPS with many people, signs and texts', 'Servidores llenos', 'más FPS con mucha gente, carteles y textos', 1),
       part('FPS in the menus', 'menus at fewer FPS: cooler PC', 'FPS en los menús', 'los menús a menos FPS: más fresco', 1),
-      part('Still blocks', 'water, lava, fire and portals still: more FPS', 'Bloques sin animación', 'agua, lava, fuego y portales quietos: más FPS'),
+      part('Still blocks', 'water, lava, fire and portals still: more FPS', 'Bloques sin animación', 'agua, lava, fuego y portales quietos: más FPS', 0, 'still'),
       part('No inner faces', 'leaves without their inside faces: less to draw', 'Sin caras internas', 'las hojas sin sus caras de dentro: menos que dibujar', 1),
       part('No ray tracing', 'never Vibrant Visuals or Ray Tracing', 'Sin trazado de rayos', 'nunca Vibrant Visuals ni Ray Tracing', 1),
     ],
@@ -142,14 +186,15 @@ export const MODULES = {
       part('Chunks that stay', 'a chunk that comes back as it was is not built again', 'Chunks que no se borran', 'un chunk que vuelve igual no se construye otra vez', 1),
       part('Freeze-free world change', 'does not make thousands of chunks the server never sends', 'Cambio de mundo sin congelón', 'no crea miles de chunks que el servidor no manda', 1),
       part('Instant world', 'the world shows as soon as it arrives', 'Mundo al instante', 'el mundo aparece en cuanto llega', 1),
-      part('Quick menus', 'menus answer sooner, with and without animations', 'Menús directos', 'los menús responden antes, con y sin animaciones', 1),
-      part('No screen animations', 'menus change with no transition', 'Sin animaciones de pantalla', 'los menús cambian sin transición', 1),
+      part('Quick menus', 'menus answer sooner, with and without animations', 'Menús directos', 'los menús responden antes, con y sin animaciones', 1, 'menus'),
+      part('No screen animations', 'menus change with no transition', 'Sin animaciones de pantalla', 'los menús cambian sin transición', 1, 'menus'),
     ],
   },
   system: {
     tone: ['#45c0fa', '#1d5fa6', '#9adfff'],
     en: ['PC and network', 'Windows puts the game first, and you see how your connection does.'], es: ['PC y red', 'Windows pone el juego primero, y ves cómo va tu conexión.'],
     parts: [
+      part('Less delay without Reflex', 'like Reflex, for AMD, Intel and NVIDIA without it', 'Menos retraso sin Reflex', 'como Reflex, para AMD, Intel y NVIDIA sin él', 1),
       part('Game priority', 'graphics card, processor, power and memory: Windows serves the game before the rest', 'Prioridad del juego', 'gráfica, procesador, energía y memoria: Windows atiende antes al juego'),
       part('Steady network', 'a bigger buffer, and a Wi-Fi that looks for no networks while you play', 'Red estable', 'más búfer, y un Wi-Fi que no busca redes mientras juegas'),
       part('In the background', 'fewer FPS and less sound while the game is behind another window', 'En segundo plano', 'menos FPS y menos sonido con el juego detrás de otra ventana'),
@@ -157,6 +202,7 @@ export const MODULES = {
       part('Packet loss', 'what gets lost on the way', 'Pérdida de paquetes', 'lo que se pierde por el camino'),
       part('Server answer', 'how long it takes to answer your clicks', 'Respuesta del servidor', 'cuánto tarda en contestar tus clics', 1),
       part('Frozen server alert', 'warns you when it stops answering', 'Aviso de servidor congelado', 'avisa cuando deja de contestar', 1),
+      part('Files in memory', 'shorter pauses as you go in and out of a server', 'Archivos en memoria', 'menos parones al entrar y salir de un servidor', 1),
     ],
   },
   utilities: {
@@ -164,6 +210,7 @@ export const MODULES = {
     en: ['Utilities', 'Small things you end up using every day.'], es: ['Utilidades', 'Cosas pequeñas que acabas usando a diario.'],
     parts: [
       part('Command hotkeys', 'keys that send your commands', 'Command Hotkeys', 'teclas que envían tus comandos'),
+      part('Chat without a hitch', 'you open it in the middle of a fight and the game does not stop', 'Chat sin tirón', 'lo abres en plena pelea y el juego no se para', 1),
       part('Discord Rich Presence', 'your Discord profile says where you play', 'Discord Rich Presence', 'tu perfil de Discord dice dónde juegas', 1),
       part('KoHs Client title', 'the window is called KoHs Client', 'Título KoHs Client', 'la ventana se llama KoHs Client'),
       part('KoHs Client bridge', 'the launcher sees and changes your modules', 'Puente KoHs Client', 'el launcher ve y cambia tus módulos'),

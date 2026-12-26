@@ -6,7 +6,8 @@ A static site: open `index.html` through any web server. Written in English, wit
 | --- | --- |
 | `index.html`, `js/home.js` | The front page: the crystal, how to install it, the modules, the mods, donations |
 | `api.html`, `js/api.js`, `js/apipage.js` | The whole mod API, in Rhai and in Luau |
-| `js/modules.js` | The fourteen modules of the K menu and their parts, in both languages |
+| `js/modules.js` | The fourteen modules of the K menu and their parts, in both languages, and which have a clip; written by `tools/modules.py <client's repo>` |
+| `assets/lessons/` | The clips before and after of those parts, the same ones the K menu shows |
 | `js/i18n.js` | The page's words in Spanish; the English ones are in the pages |
 | `samples/` | The files of the API's samples |
 | `404.html` | What an old address shows (the zip was in `downloads/` until it went to a release) |
@@ -17,10 +18,14 @@ The download is a release of this repository: GitHub counts it. The mods have a 
 
 Nothing is drawn by hand: each picture is what the client or the launcher draws.
 
-1. The menu: the client's test `shots_of_the_windows` with `KOHS_SHOTS_ALPHA=1`, at 2560x1440, with the rows in `tools/pictures.py`; then its `tools/shots.py`.
-2. The launcher, in both languages: `"KoHs Bedrock.exe" --shot <folder>/en --lang en`, and the same with `es`.
-3. The samples: `node tools/check-api.mjs <client's repo> <its test program> <folder>`, and the same test with `KOHS_SHOTS_MODS=<folder>`.
-4. `py -3 tools/pictures.py <menu's> <launcher's>` and `py -3 tools/pictures.py samples <samples'>` cut them.
+`tools/pictures.py` cuts them all, and says at its top how each folder is made:
+
+1. The menu, in both languages: the client's test `shots_of_the_windows` with `KOHS_SHOTS_ALPHA=1`, then its `tools/shots.py`.
+2. The launcher, in both languages: `kohs-launcher --shot`, and its walk for the film with `--film`. Of the owner's kind, opened from a copy.
+3. `pictures.py lessons`: the clips before and after, as they are in the client, and Zyme the teacher out of the launcher's sheet of her clothes.
+4. The samples: `node tools/check-api.mjs <client's repo> <its test program> <folder>`, and the test of the first with `KOHS_SHOTS_MODS=<folder>`.
+
+The download is an older launcher that updates itself: until it does, whoever opens it sees its older look, and the second step of the page says so.
 
 `assets/img/share.jpg` is what a chat shows for a link to the site.
 

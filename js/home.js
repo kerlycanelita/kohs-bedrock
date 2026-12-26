@@ -4,7 +4,7 @@ import { onTongue, paint, tongue, tongues } from './code.js';
 import { figure } from './figure.js';
 import { geode, tint, wave } from './geode.js';
 import { dress, lang, pick, say } from './i18n.js';
-import { MODULES, SHELVES } from './modules.js';
+import { FILMS, MODULES, SHELVES } from './modules.js';
 import { shell } from './shell.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -38,6 +38,18 @@ function dye() {
   root.setProperty('--acc', [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)).join(' '));
   root.setProperty('--glow', light);
 }
+
+/** A film without sound that plays while it is looked at; still and with its controls for whoever asked for less motion. */
+function rolls(film) {
+  Object.assign(film, { muted: true, loop: true, playsInline: true, controls: still.matches });
+  if (still.matches) return;
+  let seen = false;
+  const play = () => seen && film.play().catch((e) => e.name === 'NotAllowedError' && (film.controls = true));
+  new IntersectionObserver((e) => ((seen = e.at(-1).isIntersecting) ? play() : film.pause()), { threshold: 0.3 }).observe(film);
+  // In the other language it is another film.
+  film.addEventListener('emptied', () => setTimeout(play));
+}
+rolls($('.tour video'));
 
 geode($('#geode'));
 shell((section) => {
@@ -133,6 +145,7 @@ for (const group of SHELVES) {
     tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-controls', 'inside');
     tab.style.setProperty('--own', MODULES[id].tone[2]);
+    if (!MODULES[id].parts.length) tab.classList.add('gold');
     say(() => (tab.textContent = pick(MODULES[id])[0]));
     tab.addEventListener('click', () => pull(id, true));
     list.append(tab);
@@ -151,24 +164,53 @@ shelf.addEventListener('keydown', (e) => {
   tabs.get(next).focus();
 });
 
+/** The clip of a part, as Zyme shows it in the K menu: the game without it, and under it the game with it. */
+function lesson(name) {
+  const film = make('video', { src: `assets/lessons/${name}.mp4`, width: 448, height: 384 });
+  const zyme = make('i', { className: 'teacher' });
+  zyme.setAttribute('aria-hidden', 'true');
+  rolls(film);
+  return make('div', { className: 'lesson' }, make('p', { textContent: pick(FILMS[name]) }), zyme,
+    make('div', { className: 'halves' }, film, make('b', { textContent: lang === 'es' ? 'Antes' : 'Before' }), make('b', { textContent: lang === 'es' ? 'Después' : 'After' })));
+}
+/** Which clip is open, for the page to have it in the other language too; one at a time. */
+let shown = '';
 /** What a module holds, in the page's language. */
 function fill() {
   const m = MODULES[open];
-  const [name, about] = pick(m);
+  const [name, ...about] = pick(m);
   const list = make('dl');
   for (const p of m.parts) {
     const [what, does] = pick(p);
     const dt = make('dt', {}, what);
     if (p.x) dt.append(make('em', { textContent: 'experimental' }));
-    list.append(make('div', {}, dt, make('dd', { textContent: does })));
+    const row = make('div', {}, dt, make('dd', { textContent: does }));
+    if (p.film) {
+      const see = make('button', { type: 'button', className: 'see', textContent: lang === 'es' ? 'Antes y después' : 'Before and after' });
+      const place = make('div', { className: 'place' });
+      const set = (on) => {
+        see.setAttribute('aria-expanded', on);
+        place.replaceChildren(...(on ? [lesson(p.film)] : []));
+      };
+      see.setAttribute('aria-label', `${see.textContent}: ${what}`);
+      see.addEventListener('click', () => {
+        const on = see.getAttribute('aria-expanded') !== 'true';
+        for (const other of $$('.see[aria-expanded=true]', inside)) if (other !== see) other.click();
+        shown = on ? p.film : '';
+        set(on);
+      });
+      row.append(see, place);
+      set(shown === p.film);
+    }
+    list.append(row);
   }
-  inside.replaceChildren(make('h3', { textContent: name }), make('p', { textContent: about }), list);
+  inside.replaceChildren(make('h3', { textContent: name }), ...about.map((words) => make('p', { textContent: words })), ...(m.parts.length ? [list] : []));
 }
 /** Takes a module's banner down: the one there goes up as the client's own do, and the new one drops in. */
 function pull(id, moved) {
   const first = !banner.dataset.id;
   if (id === banner.dataset.id) return;
-  open = id;
+  [open, shown] = [id, ''];
   banner.dataset.id = id;
   moduleTone = MODULES[id].tone;
   for (const [key, tab] of tabs) {
@@ -176,6 +218,7 @@ function pull(id, moved) {
     tab.tabIndex = key === id ? 0 : -1;
   }
   inside.setAttribute('aria-labelledby', `tab-${id}`);
+  $('.cabinet').classList.toggle('card', !MODULES[id].parts.length);
   const next = make('img', { src: `assets/img/menu-${id}-${lang}.webp`, alt: '', decoding: 'async' });
   const old = $$('img', banner);
   // On a phone the words are under it: it is as tall as its own picture.
@@ -234,10 +277,9 @@ for (const m of MODS) {
   // The ones with a page of their own in the K menu show it, or a clip of a game; the rest, one of the game's items.
   const [width, height] = m.page ?? [80, 80];
   const picture = m.film
-    ? make('video', { src: `assets/img/${m.film}.mp4`, poster: `assets/img/${m.film}.jpg`, width, height, muted: true, loop: true, playsInline: true, preload: 'none', controls: still.matches })
+    ? make('video', { src: `assets/img/${m.film}.mp4`, poster: `assets/img/${m.film}.jpg`, width, height, preload: 'none' })
     : make('img', { src: m.page ? `assets/img/mod-${m.file}.webp` : `assets/items/${m.icon}.png`, width, height, alt: '', loading: 'lazy' });
-  // It plays while it is looked at.
-  if (m.film && !still.matches) new IntersectionObserver((e) => (e.at(-1).isIntersecting ? picture.play().catch(() => (picture.controls = true)) : picture.pause()), { threshold: 0.35 }).observe(picture);
+  if (m.film) rolls(picture);
   say(() => {
     about.textContent = pick(m);
     const now = listed.get(m.file);

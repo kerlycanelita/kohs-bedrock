@@ -145,20 +145,46 @@ img.shot:not(.bare) { clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px),
 .names button:hover { color: var(--ink); }
 .names [aria-selected=true] { color: var(--own); transform: translateX(22px); }
 .names [aria-selected=true]::before { transform: none; }
+.names .gold { color: #ffd34d; }
+.names .gold:hover { color: #ffe9a3; }
 .banner { position: relative; overflow: clip; aspect-ratio: 820 / 1030; margin-top: -8px; }
 .banner img { position: absolute; left: 0; top: 0; width: 100%; height: auto; transform-origin: 50% 0; }
 .inside { min-width: 0; }
+/* KoHs Tiers is a card, not a banner: it takes the room of both, and says its own words */
+.cabinet.card .banner { display: block; grid-column: 2 / -1; grid-row: 1; height: auto; aspect-ratio: 954 / 543; margin-top: 0; }
+.cabinet.card .inside { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .inside > p { color: var(--soft); font-size: 19px; margin-top: 12px; text-wrap: pretty; }
 .inside dl { margin-top: 24px; border-top: 1px solid var(--hair); }
 .inside dl > div { padding: 11px 0 12px; border-bottom: 1px solid var(--hair); }
 .inside dt { font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
 .inside dt em { font-weight: 400; font-size: 14px; color: #ff9db0; }
 .inside dd { color: var(--soft); font-size: 16px; line-height: 1.4; }
+/* a part before and after: Zyme stands on the clip and shows which half is which */
+.see { min-height: 40px; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: var(--glow); }
+.see::before { content: ""; width: 10px; height: 12px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); transition: transform .3s var(--glide); }
+.see:hover { color: var(--ink); }
+.see[aria-expanded=true]::before { transform: rotate(90deg); }
+.lesson { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; max-width: 448px; padding-bottom: 10px; }
+.lesson p { align-self: end; color: var(--ink); font-size: 16px; line-height: 1.4; padding-bottom: 12px; text-wrap: pretty; }
+.teacher { align-self: end; margin-right: 10px; width: 92px; height: 80px; background: url(../assets/brand/zyme-teacher.png) 0 0 / 200% 100%; image-rendering: pixelated; animation: shows 3.2s steps(1) infinite; }
+@keyframes shows { 50% { background-position-x: 100%; } }
+.halves { grid-column: 1 / -1; position: relative; }
+.halves video { display: block; width: 100%; height: auto; }
+.halves::after { content: ""; position: absolute; inset: 50% 0 0; border: 3px solid rgb(var(--acc)); pointer-events: none; }
+.halves b { position: absolute; left: 0; top: 0; padding: 4px 11px 5px; font-size: 14px; line-height: 1.3; background: rgb(8 4 15 / .86); color: var(--soft); }
+.halves b + b { top: 50%; background: rgb(var(--acc)); color: #12051f; }
 
 .packs { margin-top: clamp(56px, 7vw, 110px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 72px); align-items: center; }
 .packs p { color: var(--soft); font-size: 19px; margin-top: 14px; text-wrap: pretty; }
 .packs b { color: var(--ink); }
-.packs img { width: 100%; height: auto; }
+.packs img, .packs video { display: block; width: 100%; height: auto; }
+/* the servers' banners, at the size they have in the game */
+.packs.hung { grid-template-columns: minmax(0, 1fr); }
+.hung > div:first-child { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 52px); }
+.hung h3 { grid-column: 1 / -1; }
+.pair { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.packs .pair img { width: min(100%, 596px); }
+.tour video, .drop img { clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); }
 
 /* ------------------------------------------------------------------ what it does not do */
 #fair h2 { color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / .55); }
@@ -183,6 +209,7 @@ img.shot:not(.bare) { clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px),
 .drop { margin-top: clamp(40px, 5vw, 76px); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 12px clamp(20px, 3vw, 56px); align-items: baseline; }
 .drop p { grid-column: -2 / -1; color: var(--soft); font-size: 19px; max-width: 60ch; }
 .drop b { color: var(--ink); }
+.drop img { grid-column: -2 / -1; width: 100%; height: auto; margin-top: 16px; }
 .own { margin-top: clamp(48px, 6vw, 96px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 72px); align-items: center; }
 .own p { color: var(--soft); font-size: 19px; margin: 14px 0 22px; }
 .sample { border-left: 2px solid rgb(var(--acc) / .7); padding: 4px 0 6px 26px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -253,7 +280,7 @@ footer p { max-width: 90ch; }
   .screen { display: none; }
   .step, .step:not(.now) { min-height: 0; opacity: 1; padding-block: 6px 6px; margin-bottom: 64px; justify-content: flex-start; }
   .shot.inline { display: block; margin-top: 16px; width: 100%; max-width: 640px; height: auto; }
-  .own, .drop, .packs { grid-template-columns: minmax(0, 1fr); }
+  .own, .drop, .packs, .hung > div:first-child { grid-template-columns: minmax(0, 1fr); }
   #donate { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); }
 }
 @media (max-width: 760px) {
@@ -270,6 +297,9 @@ footer p { max-width: 90ch; }
   .names [aria-selected=true] { transform: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
   .group + .group { margin-top: 16px; }
   .banner { display: block; grid-row: auto; height: auto; aspect-ratio: var(--shape, 820 / 1030); margin: 4px -10px 0; }
+  .cabinet.card .banner { grid-column: 1; grid-row: auto; margin: 4px 0 0; }
+  /* there its words are too small in the picture */
+  .cabinet.card .inside { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
   .shop li:not(.wide) { grid-template-columns: 56px minmax(0, 1fr) auto; }
   .shop li:not(.wide) img { width: 56px; height: 56px; align-self: start; }
   .shop li:not(.wide) > div { grid-column: 2 / -1; }

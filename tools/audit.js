@@ -1,6 +1,6 @@
 /**
  * In the console: `await import('/tools/audit.js'); audit()`. Says which words are cut, run out of the page or sit on top of other
- * words. Nothing said, nothing wrong.
+ * words. Nothing said, nothing wrong. (The words of KoHs Tiers' card are in its picture; beside it they are only for who cannot see it.)
  */
 window.audit = (root = document.querySelector('dialog[open]') ?? document.body) => {
   const bad = [];
@@ -8,7 +8,7 @@ window.audit = (root = document.querySelector('dialog[open]') ?? document.body) 
   const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   for (let n; (n = walk.nextNode()); ) {
     const e = n.parentElement;
-    if (!n.data.trim() || e.closest('script,style,noscript,[aria-hidden=true],.skip,.hint,.tip') || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    if (!n.data.trim() || e.closest('script,style,noscript,[aria-hidden=true],.skip,.hint,.tip,.card .inside') || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
     const r = document.createRange();
     r.selectNodeContents(n);
     for (const b of r.getClientRects()) {

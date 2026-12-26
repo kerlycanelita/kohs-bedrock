@@ -4,6 +4,8 @@
 
 The names and the few words of each part are the menu's, in Spanish and in English (`client/src/menu/mod.rs`, `client/src/lang_en.rs`); a part the page
 already tells of in longer words keeps them, wherever the menu has it now. What a module is for, its colours and the recorder's parts are written here.
+A part with a film among Zyme's lessons (`client/src/menu/lessons.rs`) has it too, and what she says of it: the films themselves are `client/assets/lessons`,
+brought by `tools/pictures.py lessons`. KoHs Tiers, in the middle of them all, is no module: it has a card and nothing to switch.
 """
 import json
 import pathlib
@@ -30,11 +32,18 @@ OWN = {
     52: ('system', ['#45c0fa', '#1d5fa6', '#9adfff'], 'Windows puts the game first, and you see how your connection does.', 'Windows pone el juego primero, y ves cómo va tu conexión.'),
     55: ('utilities', ['#4fe3cf', '#1b7a78', '#a8f7ea'], 'Small things you end up using every day.', 'Cosas pequeñas que acabas usando a diario.'),
     56: ('debug', ['#c9c3d6', '#5d5670', '#efeaf7'], 'Measures, to find out why something feels off.', 'Medidas, para saber por qué algo se siente raro.'),
+    65: ('distance', ['#9fe0ff', '#2f6f92', '#d3f1ff'], 'What is far away, as far as you want to see it.', 'Lo que está lejos, hasta donde quieras verlo.'),
 }
+# Its place in the columns, and what its card says (`client/src/menu/tiers.rs`).
+TIERS = 999
+CARD = ('tiers', ['#ffcf3f', '#8a5a12', '#ffe9a3'], '$234 to the goal. I know I will make it.', '234 $ para el objetivo. Sé que lo lograré.', 'Very soon: a competitive system.', 'Muy pronto: sistema competitivo.')
+# The lessons about an option inside a part: that part, and the option's own name.
+INNER = {'instant_hand_swap': ('fast_inventory', 'Item in hand at once', 'Ítem en la mano al instante'), 'sprint_tweaks_steady_view': ('sprint_tweaks',)}
 SHELVES = [('Game', 'Juego'), ('Screen', 'Pantalla'), ('FPS and PC', 'FPS y PC')]
 
 menu = (CLIENT / 'menu/mod.rs').read_text(encoding='utf-8')
-layout = (CLIENT / 'menu/layout.rs').read_text(encoding='utf-8')
+layout = (CLIENT / 'menu/layout.rs').read_text(encoding='utf-8').replace('super::TIERS', str(TIERS))
+lessons = (CLIENT / 'menu/lessons.rs').read_text(encoding='utf-8')
 config = (CLIENT / 'config.rs').read_text(encoding='utf-8')
 quoted = r'"((?:[^"\\]|\\.)*)"'
 plain = lambda s: s.replace('\\"', '"')
@@ -50,6 +59,15 @@ for block in re.findall(r'\n    Group \{(.*?)\n    \},', re.search(r'pub static 
     members = [int(n) for n in re.findall(r'\d+', re.search(r'members: &\[(.*?)\]', block, re.S)[1])]
     extras = [(setting, plain(a), plain(b)) for setting, a, b in re.findall(r'\(&config::(\w+), ' + quoted + r', ' + quoted + r'\)', block)]
     groups[row] = (members, extras)
+# Each film, by the key of the setting it is of, and what she says of it.
+films, looks = {}, {}
+for of, en, es, film in re.findall(r'lesson\(&\[([^\]]*)\], [\d.]+, \w+, ' + quoted + r', ' + quoted + r'\)\.filmed\("(\w+)"\)', lessons):
+    looks[film] = [plain(en), plain(es)]
+    for key in re.findall(r'"(\w+)"', of):
+        home, *named = INNER.get(key, (key,))
+        films.setdefault(home, []).append(film)
+        if named:
+            looks[film] = [f'{named[0]}. {looks[film][0]}', f'{named[1]}. {looks[film][1]}']
 columns = [[int(n) for n in re.findall(r'\d+', c)] for c in re.findall(r'&\[([\d, ]+)\]', re.search(r'pub const COLUMNS: [^=]*= \[(.*?)\];', layout, re.S)[1])]
 
 # What the page says now, by the Spanish name of each part.
@@ -59,26 +77,36 @@ told = {p['es'][0]: p for m in page.values() for p in m['parts']}
 
 def part(setting, name, words):
     x = keys[setting] in trying
+    film = (films.get(keys[setting]) or [''])[0]
     known = told.get(name)
     if known:
-        return {**known, 'x': x}
+        return {**known, 'x': x, 'film': film}
     missing = [w for w in (name, words) if w not in english and not w.isascii()]
     assert not missing, ('no English for', missing)
-    return {'en': [english.get(name, name), english.get(words, words)], 'es': [name, words], 'x': x}
+    return {'en': [english.get(name, name), english.get(words, words)], 'es': [name, words], 'x': x, 'film': film}
 
 
 js = lambda s: "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'" if '"' in s or "'" not in s else json.dumps(s, ensure_ascii=False)
+count = sum(row != TIERS for c in columns for row in c)
 out = [f'''/**
- * The {NUMBERS[sum(map(len, columns))][0].lower()} modules of the client's menu and the parts each one holds, in its own order, in English and in the words the menu
- * itself uses in Spanish. `x` marks what is still experimental there (`EXPERIMENTAL` in the client's menu). Written by `tools/modules.py`.
+ * The {NUMBERS[count][0].lower()} modules of the client's menu and the parts each one holds, in its own order, in English and in the words the menu
+ * itself uses in Spanish. `x` marks what is still experimental there (`EXPERIMENTAL` in the client's menu), and `film` the clip that shows a part before and
+ * after. Written by `tools/modules.py`.
  */
-const part = (en, does, es, hace, x) => ({{ en: [en, does], es: [es, hace], x: Boolean(x) }});
+const part = (en, does, es, hace, x, film) => ({{ en: [en, does], es: [es, hace], x: Boolean(x), film }});
 
-export const SHELVES = [''']
+/** What there is to see in each clip (`assets/lessons/<name>.mp4`): the game without it above, and with it below. */
+export const FILMS = {{''']
+out += [f"  {film}: {{ en: {js(en)}, es: {js(es)} }}," for film, (en, es) in looks.items()]
+out += ['};', '', 'export const SHELVES = [']
 for (en, es), column in zip(SHELVES, columns):
-    out.append(f"  {{ en: {js(en)}, es: {js(es)}, holds: [{', '.join(js(OWN[row][0]) for row in column)}] }},")
+    out.append(f"  {{ en: {js(en)}, es: {js(es)}, holds: [{', '.join(js(CARD[0] if row == TIERS else OWN[row][0]) for row in column)}] }},")
 out += ['];', '', 'export const MODULES = {']
 for row in (r for c in columns for r in c):
+    if row == TIERS:
+        name_id, tone, en, es, en_more, es_more = CARD
+        out.append(f"  {name_id}: {{\n    tone: [{', '.join(js(t) for t in tone)}],\n    en: ['KoHs Tiers', {js(en)}, {js(en_more)}], es: ['KoHs Tiers', {js(es)}, {js(es_more)}],\n    parts: [],\n  }},")
+        continue
     name_id, tone, en, es = OWN[row]
     name = rows[row][0]
     if row in groups:
@@ -87,11 +115,10 @@ for row in (r for c in columns for r in c):
     else:
         parts = page[name_id]['parts']
     out.append(f"  {name_id}: {{\n    tone: [{', '.join(js(t) for t in tone)}],\n    en: [{js(english.get(name, name))}, {js(en)}], es: [{js(name)}, {js(es)}],\n    parts: [")
-    out += [f"      part({js(p['en'][0])}, {js(p['en'][1])}, {js(p['es'][0])}, {js(p['es'][1])}{', 1' if p['x'] else ''})," for p in parts]
+    out += [f"      part({js(p['en'][0])}, {js(p['en'][1])}, {js(p['es'][0])}, {js(p['es'][1])}{f', {int(p['x'])}, {js(p['film'])}' if p.get('film') else ', 1' if p['x'] else ''})," for p in parts]
     out += ['    ],', '  },']
 out.append('};')
 (SITE / 'js/modules.js').write_text('\n'.join(out) + '\n', encoding='utf-8', newline='\n')
-count = sum(map(len, columns))
 for path, k in (('index.html', 0), ('js/i18n.js', 1)):
     p = SITE / path
     t = p.read_text(encoding='utf-8')
@@ -99,4 +126,5 @@ for path, k in (('index.html', 0), ('js/i18n.js', 1)):
     t, n = re.subn(r'(?:' + said + r')(?=, (?:each with its own parts|cada uno con sus partes))', NUMBERS[count][k], t)
     assert n == 1, (path, n)
     p.write_text(t, encoding='utf-8', newline='\n')
-print(count, 'modules;', sum(len(m) + len(e) for m, e in groups.values()) + len(page['recorder']['parts']), 'parts; new here:', [r[0] for r in rows if False] or [p for p in [b for s, b, c in sum((e for _, e in groups.values()), [])] if p not in told])
+names = [rows[m][0] for members, _ in groups.values() for m in members] + [a for _, extras in groups.values() for _, a, _ in extras]
+print(count, 'modules;', len(names) + len(page['recorder']['parts']), 'parts; new here:', [n for n in names if n not in told], '; films:', len(looks), 'of parts:', sorted({f for k in films for f in films[k] if k in {keys[s] for _, s in rows} | {keys[s] for _, e in groups.values() for s, _, _ in e}}))
